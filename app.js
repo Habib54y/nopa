@@ -61,8 +61,7 @@ $("menu").hidden=true;history.replaceState(null,"","#"+id);window.scrollTo({top:
 $("menu").innerHTML=PAGES.map(p=>`<button data-page="${p[0]}" onclick="go('${p[0]}')"><span style="font-size:22px">${p[1]}</span><span>${p[2]}<small>${p[3]}</small></span></button>`).join("");
 
 $("menu").innerHTML+=`<div style="border-top:1px solid #262a52;margin-top:8px;padding:14px 10px 6px;text-align:center">
-<div class="logo3d" style="margin:0 auto 8px"><div class="face">N</div></div>
-<b style="letter-spacing:3px">NOPA</b><div style="color:#a7aed6;font-size:12px;margin:4px 0 10px">by Novelp99</div>
+<img class="logoimg menu" src="logo.webp" alt="NOPA logo" style="margin:0 auto 4px;display:block"><div style="color:#a7aed6;font-size:12px;margin:4px 0 10px">by Novelp99</div>
 <a href="https://github.com/Habib54y" target="_blank" rel="noopener" style="display:block;padding:10px;border:1px solid #262a52;border-radius:12px;font-weight:900;margin-bottom:8px">GitHub • Habib54y</a>
 <a href="https://x.com/Novelp99" target="_blank" rel="noopener" style="display:block;padding:10px;border:1px solid #262a52;border-radius:12px;font-weight:900">𝕏 • @Novelp99</a></div>`;
 $("dotsBtn").onclick=e=>{e.stopPropagation();$("menu").hidden=!$("menu").hidden};

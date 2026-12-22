@@ -9,7 +9,8 @@
 <meta property="og:image" content="https://habib54y.github.io/nopa/og-thumbnail.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://habib54y.github.io/nopa/og-thumbnail.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='68' font-size='52' font-family='Arial Black' font-weight='900' fill='white' text-anchor='middle'>N</text></svg>">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070812;--card:#11132a;--line:#262a52;--txt:#f4f5ff;--mut:#a7aed6;--v:#8b5cf6;--c:#06b6d4;--g:#22c55e}
@@ -17,6 +18,9 @@ body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-sy
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(7,8,18,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .logo3d{width:52px;height:52px;flex:0 0 52px;position:relative;animation:float 4s ease-in-out infinite}
+.logoimg{height:56px;width:auto;max-width:150px;object-fit:contain;border-radius:14px;filter:drop-shadow(0 8px 18px rgba(139,92,246,.45))}
+.logoimg.big{height:auto;width:min(300px,78vw);max-width:300px}
+.logoimg.menu{height:auto;width:190px;max-width:100%}
 .logo3d .face{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;font-size:30px;font-weight:900;font-family:"Arial Black",Arial;background:linear-gradient(135deg,#a78bfa,#8b5cf6 40%,#06b6d4);box-shadow:0 10px 24px rgba(139,92,246,.55),inset 0 2px 3px #ffffff88,inset 0 -8px 14px #0006;text-shadow:2px 3px 0 #0007;transform:rotateX(8deg) rotateY(-12deg)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .brand b{font-size:26px;letter-spacing:4px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -77,8 +81,8 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 .note{font-size:13px;color:var(--mut);line-height:1.6;border:1px dashed var(--line);border-radius:16px;padding:14px;margin-top:16px}
 @media(max-width:560px){.brand small{display:none}.scorepill{font-size:13px}}
 </style></head><body>
-<header><div class="logo3d"><div class="face">N</div></div>
-<div class="brand"><b>NOPA</b><small>Web3 Identity • Proof</small></div>
+<header><img class="logoimg" src="logo.webp" alt="NOPA logo">
+<div class="brand"><small>Web3 Identity • Proof</small></div>
 <div class="sp"></div><div class="scorepill">⭐ <span class="scoreVal">0</span>/1000</div>
 <button class="dots" id="dotsBtn" aria-label="Open menu">⋮</button></header>
 <nav class="menu" id="menu" hidden aria-label="NOPA pages"></nav>
@@ -132,7 +136,7 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 </section>
 <section class="page" id="page-about">
 <h2 class="title">ℹ️ About NOPA</h2><p class="sub">All project details in one place.</p>
-<div class="card" style="text-align:center"><div class="logo3d" style="margin:6px auto 14px;width:84px;height:84px"><div class="face" style="font-size:48px;border-radius:24px">N</div></div>
+<div class="card" style="text-align:center"><img class="logoimg big" src="logo.webp" alt="NOPA logo" style="margin:6px auto 14px;display:block">
 <h3 style="font-size:28px;letter-spacing:3px">NOPA</h3><p>Web3 Identity • Web3 Proof • Identity Score</p>
 <p style="margin-top:8px">Version 1.0 • Demo identity layer • Built by Novelp99 🇧🇩</p></div>
 <div class="grid">
@@ -163,7 +167,7 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <p class="note">NOPA AI runs locally in your browser and answers project questions instantly. No data leaves your device.</p></div>
 </section>
 </main>
-<footer><img src="mascot.png" alt="Novelp99 mascot">
+<footer><img class="logoimg big" src="logo.webp" alt="NOPA logo" style="width:min(240px,70vw);height:auto"><br><img src="mascot.png" alt="Novelp99 mascot">
 <div style="font-weight:900;color:#fff;font-size:20px">NOPA by Novelp99</div>
 <div class="links"><a href="https://x.com/Novelp99" target="_blank" rel="noopener">𝕏 @Novelp99</a>
 <a href="https://github.com/Habib54y" target="_blank" rel="noopener">GitHub Habib54y</a></div>
