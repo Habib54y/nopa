@@ -28,8 +28,8 @@ const INTRO=`
 <h2>Start building your passport</h2>
 <p>Getting started takes a minute. Open the <b>⋮ menu</b> at the top of this page. Go to <b>Identity</b> and connect your wallet. Go to <b>Proofs</b> and verify your first stamps — an exchange, a chain, a social account. Watch your gauge rise on the <b>Score</b> page, unlock your first badges, and set your name on the <b>Profile</b> page. Then copy your score card and share it. Welcome to NOPA — prove who you are, and let your identity work for you everywhere in Web3.</p>`;
 document.getElementById("introArticle").innerHTML=INTRO;
-const PAGES=[["home","home","Home","Introduction"],["identity","id","Identity","Wallet & passport"],["proofs","shield","Proofs","Stamps • verify & earn"],["score","gauge","Score","Level & badges"],["login","lock","Login","Sign up / connect"],["profile","user","Profile","Your NOPA profile"],["settings","sliders","Settings","Social accounts"],["help","chat","Help","Live chat AI"],["about","info","About","What is NOPA"]];
-const MENU_SECTIONS=[["Passport",["home","identity","proofs","score"]],["Account",["login","profile","settings"]],["Support",["help","about"]]];
+const PAGES=[["home","home","Home","Introduction"],["identity","id","Identity","Wallet & passport"],["proofs","shield","Proofs","Stamps • verify & earn"],["score","gauge","Score","Level & badges"],["login","lock","Login","Sign up / connect"],["profile","user","Profile","Your NOPA profile"],["settings","sliders","Settings","Social accounts"],["help","chat","Help","Live chat AI"],["about","info","About","What is NOPA"],["projects","grid","Our Other Projects","7 live websites by Novelp99"]];
+const MENU_SECTIONS=[["Passport",["home","identity","proofs","score"]],["Account",["login","profile","settings"]],["Support",["help","about"]],["Our Other Projects",["projects"]]];
 const NAVICONS={
 home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-6h5v6"/>',
 id:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 17c.6-1.6 4.8-1.6 5.4 0"/><path d="M14 9.5h4.5M14 13h4.5"/>',
@@ -39,7 +39,8 @@ lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 
 user:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 13.8-3.6 15 0"/>',
 sliders:'<path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15.2" cy="7" r="2.1"/><circle cx="9.7" cy="12" r="2.1"/><circle cx="17.2" cy="17" r="2.1"/>',
 chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 14h4.5"/>',
-info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>'};
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',
+grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>'};
 const navIcon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVICONS[k]||""}</svg>`;
 const CATS=["All","Exchange","Wallet","Social","AI","Other"];
 const PROOFS=[
