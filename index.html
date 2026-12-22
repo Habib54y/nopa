@@ -95,6 +95,9 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 .toast[hidden]{display:none}
 .step{display:flex;gap:12px;align-items:center;background:#0a0c20;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.step .n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--v),var(--c))}.step p{flex:1;color:var(--mut);font-size:14px;line-height:1.5}.step button{white-space:nowrap}.step button:disabled{opacity:.4;cursor:not-allowed}
 .note{font-size:13px;color:var(--mut);line-height:1.6;border:1px dashed var(--line);border-radius:16px;padding:14px;margin-top:16px}
+.socrow{display:flex;gap:14px;align-items:center}.socrow .meta{flex:1}.socrow small{color:var(--mut)}
+.disc{border:1px solid #ef444488;border-radius:12px;padding:10px 14px;font-weight:900;background:#ef444422;color:#fca5a5}
+.connlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.connlist span{border:1px solid #22c55e66;background:#22c55e1a;color:#86efac;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px}
 @media(max-width:560px){.brand small{display:none}.scorepill{font-size:13px}}
 </style></head><body>
 <header><img class="logoimg" src="logo.webp" alt="NOPA logo">
@@ -184,6 +187,13 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <button class="btn ghost" id="cancelProfile" style="width:100%">Cancel</button>
 <p class="note">Photo, username and email are stored only in this browser (localStorage). Nothing is uploaded. Email is for your profile display — NOPA never sends mail or asks your password.</p></div>
 <div class="card" style="margin-top:14px"><button class="btn ghost" id="resetBtn">Reset Score</button></div>
+</section>
+<section class="page" id="page-settings">
+<h2 class="title">⚙️ Settings</h2><p class="sub">Social account connect kore add koro — Discord, GitHub, X, Telegram. Connect hole score proof-o sync hoye jabe.</p>
+<div class="card" id="gateSettings" style="text-align:center;margin-bottom:14px;border-color:#f59e0b88" hidden><div class="ico">🔐</div><h3>Login first</h3><p>Social account connect korte age login lagbe. Login chara connect hobe na, score o barbe na.</p><br><button class="btn" onclick="go('login')">🔐 Login / Sign Up</button></div>
+<div class="card" id="settingsSummary" style="margin-bottom:14px"></div>
+<div class="grid" id="settingsSocial" style="margin-top:0"></div>
+<p class="note">Connect chap dile official site khulbe — sekhane nijer account e login kore ekhane eshe <b>I connected — Verify</b> chap dao. NOPA kokhono password chaibe na. Honest v1: connection ei browser ei save thake, real OAuth/API verification asche. Disconnect korle oi social proof-er points score theke kome jabe.</p>
 </section>
 <section class="page" id="page-about">
 <h2 class="title">ℹ️ About NOPA</h2><p class="sub">All project details in one place.</p>

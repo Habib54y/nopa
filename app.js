@@ -28,7 +28,7 @@ const INTRO=`
 <h2>Start building your passport</h2>
 <p>Getting started takes a minute. Open the <b>⋮ menu</b> at the top of this page. Go to <b>Identity</b> and connect your wallet. Go to <b>Proofs</b> and verify your first stamps — an exchange, a chain, a social account. Watch your gauge rise on the <b>Score</b> page, unlock your first badges, and set your name on the <b>Profile</b> page. Then copy your score card and share it. Welcome to NOPA — prove who you are, and let your identity work for you everywhere in Web3.</p>`;
 document.getElementById("introArticle").innerHTML=INTRO;
-const PAGES=[["home","🏠","Home","Introduction"],["identity","🪪","Identity","Wallet & passport"],["proofs","🛡️","Proofs","Verify & earn score"],["score","⭐","Score","Level & badges"],["login","🔐","Login","Sign up / connect"],["profile","👤","Profile","Your NOPA profile"],["help","💬","Help","Live chat AI"],["about","ℹ️","About","What is NOPA"]];
+const PAGES=[["home","🏠","Home","Introduction"],["identity","🪪","Identity","Wallet & passport"],["proofs","🛡️","Proofs","Verify & earn score"],["score","⭐","Score","Level & badges"],["login","🔐","Login","Sign up / connect"],["profile","👤","Profile","Your NOPA profile"],["settings","⚙️","Settings","Social accounts"],["help","💬","Help","Live chat AI"],["about","ℹ️","About","What is NOPA"]];
 const CATS=["All","Exchange","Wallet","Social","AI","Other"];
 const PROOFS=[
 ["binance","Exchange","🟡","Binance Account",50,"Exchange account proof"],["bybit","Exchange","⚫","Bybit Account",40,"Exchange account proof"],
@@ -110,7 +110,7 @@ async function connectWalletProof(){
   if(current.chain){try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:current.chain}]})}catch(e){/* user may reject switch; address still connected */}}
   save();markConnected("Wallet: "+a[0].slice(0,6)+"…"+a[0].slice(-4))}catch(e){toast("Wallet connection cancelled")}}
 $("mClose").onclick=()=>$("modal").hidden=true;
-$("mDisconnect").onclick=()=>{delete S.proofs[current.id];save();$("modal").hidden=true;render();toast("Disconnected — "+current.name)};
+$("mDisconnect").onclick=()=>{delete S.proofs[current.id];if(S.social)delete S.social[current.id];save();$("modal").hidden=true;render();toast("Disconnected — "+current.name)};
 $("connectBtn").onclick=async()=>{if(needLogin())return;if(!window.ethereum){toast("No wallet app found — open this page in your wallet browser");return}
 try{const a=await window.ethereum.request({method:"eth_requestAccounts"});S.wallet=a[0];save();render();toast("Wallet connected ✅")}catch(e){toast("Wallet connection cancelled")}};
 let pendingPhoto=null;
@@ -150,7 +150,7 @@ return `<div class="card" style="margin-bottom:10px"><b>${c}</b> <span style="fl
 const catsDone=new Set(PROOFS.filter(p=>S.proofs[p.id]).map(p=>p.cat)).size;
 $("badgeGrid").innerHTML=BADGES.map(b=>{const un=b[4]?catsDone>=5:(b[3]?s>=b[3]:Object.keys(S.proofs).length>=b[2]);
 return `<div class="card badge ${un?"un":""}"><div class="ico">${b[0]}</div><h3>${b[1]}</h3><p>${un?"Unlocked ✅":"Locked"}</p></div>`}).join("");
-renderProofs()}
+renderProofs();try{renderSettings()}catch(e){}}
 render();go((location.hash||"#home").slice(1));
 
 
@@ -181,6 +181,44 @@ b.onclick=()=>{S.social[k]=true;if(k==="x")S.proofs.x=S.proofs.x||"Connected via
 setAccount({method:k,name:S.profile.name||SOCIAL[k][0]+" User",user:S.profile.user||"",at:Date.now()});
 toast(SOCIAL[k][0]+" connected ✅");render()}});
 renderAccount();
+
+
+// NOPA Settings — social accounts: Discord / GitHub / X / Telegram connect + score proof sync
+S.social=S.social||{};
+const SETTINGS_SOCIAL=["discord","github","x","telegram"].map(id=>PROOFS.find(p=>p.id===id));
+let pendingSocial=null;
+function syncSocialProofs(){let changed=false;
+SETTINGS_SOCIAL.forEach(p=>{if(S.social[p.id]&&!S.proofs[p.id]){S.proofs[p.id]="Connected in Settings";changed=true}
+else if(S.proofs[p.id]&&!S.social[p.id]){S.social[p.id]=true;changed=true}});
+if(changed)save()}
+function renderSettings(){const grid=$("settingsSocial");if(!grid)return;syncSocialProofs();
+const gate=$("gateSettings");if(gate)gate.hidden=!!S.account;
+const connected=SETTINGS_SOCIAL.filter(p=>S.proofs[p.id]);
+const got=connected.reduce((t,p)=>t+p.pts,0),tot=SETTINGS_SOCIAL.reduce((t,p)=>t+p.pts,0);
+$("settingsSummary").innerHTML=`<div class="ico">🌐</div><h3>Connected social accounts: ${connected.length} / ${SETTINGS_SOCIAL.length}</h3>
+<p>Social score: <b style="color:#67e8f9">${got}/${tot} points</b> • Total Identity Score: <b style="color:#fff">${score()}/1000</b> (${level(score())[1]})</p>
+<div class="connlist">${connected.length?connected.map(p=>`<span>${p.ico} ${p.name} ✅ +${p.pts}</span>`).join(""):`<span style="border-color:var(--line);background:#ffffff10;color:var(--mut)">No social account connected yet</span>`}</div>`;
+grid.innerHTML=SETTINGS_SOCIAL.map(p=>{const on=!!S.proofs[p.id],pend=pendingSocial===p.id;
+return `<div class="card socrow ${on?"done":""}"><div class="ico">${p.ico}</div>
+<div class="meta"><h3>${p.name}</h3><small>${p.desc}${on?" • ✅ Connected":" • Not connected"}</small></div>
+<div style="text-align:right"><div class="pts">+${p.pts}</div>
+${on?`<button class="disc" onclick="disconnectSocial('${p.id}')">Disconnect</button>`
+:!S.account?`<button class="verify" onclick="needLogin()">🔐 Login to Connect</button>`
+:pend?`<button class="verify" onclick="confirmSocial('${p.id}')">✓ I connected — Verify</button>`
+:`<button class="verify" onclick="connectSocial('${p.id}')">Connect ↗</button>`}
+</div></div>`}).join("")}
+function connectSocial(id){if(needLogin())return;const p=PROOFS.find(x=>x.id===id);
+window.open(p.url,"_blank","noopener");pendingSocial=id;renderSettings();
+toast(p.name+" official site e login kore Verify chap dao 👇")}
+function confirmSocial(id){if(needLogin())return;const p=PROOFS.find(x=>x.id===id);
+const already=!!S.proofs[id];S.social[id]=true;
+S.proofs[id]=S.proofs[id]||"Connected in Settings • "+new Date().toLocaleDateString();
+pendingSocial=null;save();render();renderAccount();
+toast(already?"✅ "+p.name+" already connected":"✅ "+p.name+" connected +"+p.pts+" points")}
+function disconnectSocial(id){const p=PROOFS.find(x=>x.id===id);
+delete S.proofs[id];delete S.social[id];if(pendingSocial===id)pendingSocial=null;
+save();render();renderAccount();toast("Disconnected "+p.name+" — score -"+p.pts)}
+renderSettings();
 
 // NOPA Help live chat AI — language detect: Bengali / Roman Bengali / English
 const QUICK=["How to increase score?","Score kivabe barabo?","স্কোর কীভাবে বাড়াবো?","What proofs are there?","Ki ki proof ache?","কী কী প্রুফ আছে?","How to connect wallet?","Wallet connect kivabe?","ওয়ালেট কানেক্ট কীভাবে?","Which chains supported?","Social proofs?","AI proofs?","Exchange proofs?","Is it safe?","Safe to?","নিরাপদ তো?","Badges ki ki?","NOPA ki?","নোপা কী?"];
