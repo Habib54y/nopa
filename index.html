@@ -64,6 +64,7 @@ main{max-width:1080px;margin:auto;padding:18px 16px 40px}
 .card:hover{transform:translateY(-4px)}
 .card h3{margin:8px 0}.card p{color:var(--mut);line-height:1.55;font-size:14px}
 .ico{font-size:34px}
+.brandlogo{display:inline-grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 10px 22px #0008,inset 0 1px #fff6}.brandlogo svg{width:100%;height:100%;display:block}.brandlogo.sm{width:20px;height:20px;flex-basis:20px;border-radius:6px;vertical-align:-5px;margin-right:6px}.brandlogo.md{width:34px;height:34px;flex-basis:34px;border-radius:10px;vertical-align:-10px;margin-right:9px}.brandlogo.cat{width:32px;height:32px;flex-basis:32px;border-radius:10px;vertical-align:-8px;margin-right:2px}.proof .ico,.socrow .ico{line-height:0}.cathead>span:first-child{display:inline-flex;align-items:center;gap:8px}
 h2.title{font-size:clamp(30px,7vw,48px);font-weight:900;margin:8px 0 6px}
 .sub{color:var(--mut);line-height:1.6;margin-bottom:16px}
 .gaugebox{text-align:center}.gauge{width:min(320px,80vw);margin:auto}
@@ -74,7 +75,7 @@ h2.title{font-size:clamp(30px,7vw,48px);font-weight:900;margin:8px 0 6px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--txt);padding:9px 14px;border-radius:999px;font-weight:800}
 .chip.on{background:linear-gradient(135deg,var(--v),var(--c));border-color:transparent}
-.catsec{margin:26px 0 6px}.cathead{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900}.cathead small{color:var(--mut);font-size:13px;font-weight:700}.cathead .line{flex:1;height:1px;background:var(--line)}
+.catsec{margin:26px 0 6px}.cathead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:22px;font-weight:900}.cathead small{color:var(--mut);font-size:13px;font-weight:700}.cathead .line{flex:1;height:1px;background:var(--line)}
 .proof{display:flex;gap:14px;align-items:center}.proof .meta{flex:1}.proof small{color:var(--mut)}
 .pts{font-weight:900;color:#67e8f9}
 .verify{border:0;border-radius:12px;padding:10px 14px;font-weight:900;background:linear-gradient(135deg,var(--v),var(--c));color:#fff}
@@ -98,6 +99,8 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 .socrow{display:flex;gap:14px;align-items:center}.socrow .meta{flex:1}.socrow small{color:var(--mut)}
 .disc{border:1px solid #ef444488;border-radius:12px;padding:10px 14px;font-weight:900;background:#ef444422;color:#fca5a5}
 .connlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.connlist span{border:1px solid #22c55e66;background:#22c55e1a;color:#86efac;padding:7px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.mascotwrap{margin:22px auto 2px;display:flex;flex-direction:column;align-items:center;gap:10px}.mascotbubble{position:relative;max-width:min(420px,88vw);background:#fff;color:#14172e;font-weight:800;font-size:17px;line-height:1.5;padding:14px 18px;border-radius:20px;box-shadow:0 16px 34px #0008;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}.mascotbubble[hidden]{display:none}.mascotbubble:after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:10px solid transparent;border-top-color:#fff;border-bottom:0}@keyframes pop{from{transform:scale(.6) translateY(14px);opacity:0}}.mascotbtn{border:0;background:transparent;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}.mascotbtn img{width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 16px 22px #000a);animation:floaty 2.6s ease-in-out infinite}.mascotbtn.talking img{animation:talk .32s ease-in-out infinite alternate}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes talk{from{transform:translateY(0) rotate(-2deg) scale(1)}to{transform:translateY(-8px) rotate(2deg) scale(1.05)}}.mascothint{font-size:13px;font-weight:800;color:#c4b5fd;background:#ffffff14;border:1px solid var(--line);padding:6px 13px;border-radius:999px}
+.mascotstage{position:relative;display:block;width:150px;height:224px;margin:auto}.mascotstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:none;filter:drop-shadow(0 16px 22px #000a)}.mascotbtn{animation:floaty 2.6s ease-in-out infinite}.mascotbtn .marm{clip-path:polygon(0 0,40% 0,35% 35%,10% 35%,0 25%);transform-origin:32% 31%}.mascotbtn .mface{clip-path:polygon(27% 0,80% 0,75% 26%,33% 26%);transform-origin:53% 23%}.mmouth{position:absolute;left:48.5%;top:16.2%;width:19px;height:13px;border-radius:50%;background:radial-gradient(ellipse at center,#fff 0,#fda4af 38%,#e11d48 72%,transparent 76%);box-shadow:0 0 14px #fb7185cc;opacity:0;transform:scaleY(var(--mouth,.25));transition:transform .07s,opacity .15s;pointer-events:none}.msound{position:absolute;right:2%;top:9%;display:flex;gap:3px;align-items:flex-end;height:26px;opacity:0;transition:opacity .15s}.msound i{display:block;width:4px;border-radius:3px;background:linear-gradient(#67e8f9,#a78bfa);height:8px}.mascotbtn.talking{animation:bodysway .9s ease-in-out infinite alternate}.mascotbtn.talking .marm{animation:armwave .5s ease-in-out infinite alternate !important}.mascotbtn.talking .mface{animation:headnod .45s ease-in-out infinite alternate !important}.mascotbtn.talking .mmouth{opacity:1}.mascotbtn.talking .msound{opacity:1}.mascotbtn.talking .msound i{animation:eq .34s ease-in-out infinite alternate}.mascotbtn.talking .msound i:nth-child(2){animation-delay:.11s}.mascotbtn.talking .msound i:nth-child(3){animation-delay:.22s}@keyframes bodysway{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-7px) rotate(1.2deg)}}@keyframes armwave{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}@keyframes headnod{from{transform:rotate(-2.4deg) translateY(0)}to{transform:rotate(2.4deg) translateY(2.5px)}}@keyframes eq{from{height:7px}to{height:25px}}
 @media(max-width:560px){.brand small{display:none}.scorepill{font-size:13px}}
 </style></head><body>
 <header><img class="logoimg" src="logo.webp" alt="NOPA logo">
@@ -111,7 +114,12 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <div class="banner"><h1>Welcome<br>to NOPA</h1>
 <p>One Web3 identity. Every proof counts — exchange, wallet, social, AI and more. Build your NOPA Identity Score, earn levels and badges.</p>
 <button class="btn" onclick="go('proofs')">Start Proving →</button>
-<button class="btn ghost" onclick="go('score')">My Score</button></div>
+<button class="btn ghost" onclick="go('score')">My Score</button>
+<div class="mascotwrap"><div class="mascotbubble" id="mascotBubble" role="status" hidden>Hi i am Novel p, welcome to Nopa, proof your Web3 Score. I hope you are real human.</div>
+<button class="mascotbtn" id="mascotBtn" onclick="mascotSpeak()" aria-label="Tap Novelp99 mascot to hear welcome"><span class="mascotstage">
+<img class="mbody" src="mascot.png" alt="Novelp99 mascot"><img class="marm" src="mascot.png" alt="" aria-hidden="true"><img class="mface" src="mascot.png" alt="" aria-hidden="true">
+<span class="mmouth" aria-hidden="true"></span><span class="msound" aria-hidden="true"><i></i><i></i><i></i></span></span></button>
+<span class="mascothint">👆 Tap Novelp99</span></div></div>
 <article class="article" id="introArticle"></article>
 </section>
 <section class="page" id="page-identity">

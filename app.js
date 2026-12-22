@@ -31,24 +31,61 @@ document.getElementById("introArticle").innerHTML=INTRO;
 const PAGES=[["home","🏠","Home","Introduction"],["identity","🪪","Identity","Wallet & passport"],["proofs","🛡️","Proofs","Verify & earn score"],["score","⭐","Score","Level & badges"],["login","🔐","Login","Sign up / connect"],["profile","👤","Profile","Your NOPA profile"],["settings","⚙️","Settings","Social accounts"],["help","💬","Help","Live chat AI"],["about","ℹ️","About","What is NOPA"]];
 const CATS=["All","Exchange","Wallet","Social","AI","Other"];
 const PROOFS=[
-["binance","Exchange","🟡","Binance Account",50,"Exchange account proof"],["bybit","Exchange","⚫","Bybit Account",40,"Exchange account proof"],
-["okx","Exchange","⬛","OKX Account",40,"Exchange account proof"],["coinbase","Exchange","🔵","Coinbase Account",40,"Exchange account proof"],
-["kucoin","Exchange","🟢","KuCoin Account",30,"Exchange account proof"],
-["eth","Wallet","⟠","Ethereum Wallet",60,"Mainnet wallet proof"],["base","Wallet","🔵","Base Wallet",50,"Base network proof"],
-["bnb","Wallet","🟡","BNB Chain Wallet",40,"BNB Chain proof"],["polygon","Wallet","🟣","Polygon Wallet",40,"Polygon proof"],
-["arbitrum","Wallet","🔷","Arbitrum Wallet",40,"Arbitrum proof"],["solana","Wallet","◎","Solana Wallet",40,"Solana proof"],
-["ens","Wallet","🧭","ENS / Name",30,"Onchain name proof"],
-["x","Social","𝕏","X (Twitter)",50,"Social identity proof"],["github","Social","🐙","GitHub",50,"Builder proof"],
-["discord","Social","💬","Discord",40,"Community proof"],["telegram","Social","✈️","Telegram",40,"Community proof"],
-["youtube","Social","▶️","YouTube",30,"Creator proof"],
-["chatgpt","AI","🤖","ChatGPT / OpenAI",40,"AI account proof"],["gemini","AI","✨","Google Gemini",30,"AI account proof"],
-["claude","AI","🧠","Claude AI",30,"AI account proof"],["agent","AI","🛰️","AI Agent Activity",40,"Agent proof"],
-["email","Other","📧","Email Verified",30,"Contact proof"],["passport","Other","🛂","Gitcoin Passport",50,"Personhood proof"],
-["primus","Other","🛡️","Primus Proof",50,"zkTLS-style proof"],["domain","Other","🌍","Own Domain / Site",30,"Web proof"]
+["binance","Exchange","","Binance Account",50,"Exchange account proof"],["bybit","Exchange","","Bybit Account",40,"Exchange account proof"],
+["okx","Exchange","","OKX Account",40,"Exchange account proof"],["coinbase","Exchange","","Coinbase Account",40,"Exchange account proof"],
+["kucoin","Exchange","","KuCoin Account",30,"Exchange account proof"],
+["eth","Wallet","","Ethereum Wallet",60,"Mainnet wallet proof"],["base","Wallet","","Base Wallet",50,"Base network proof"],
+["bnb","Wallet","","BNB Chain Wallet",40,"BNB Chain proof"],["polygon","Wallet","","Polygon Wallet",40,"Polygon proof"],
+["arbitrum","Wallet","","Arbitrum Wallet",40,"Arbitrum proof"],["solana","Wallet","","Solana Wallet",40,"Solana proof"],
+["ens","Wallet","","ENS / Name",30,"Onchain name proof"],
+["x","Social","","X (Twitter)",50,"Social identity proof"],["github","Social","","GitHub",50,"Builder proof"],
+["discord","Social","","Discord",40,"Community proof"],["telegram","Social","","Telegram",40,"Community proof"],
+["youtube","Social","","YouTube",30,"Creator proof"],
+["chatgpt","AI","","ChatGPT / OpenAI",40,"AI account proof"],["gemini","AI","","Google Gemini",30,"AI account proof"],
+["claude","AI","","Claude AI",30,"AI account proof"],["agent","AI","","AI Agent Activity",40,"Agent proof"],
+["email","Other","","Email Verified",30,"Contact proof"],["passport","Other","","Gitcoin Passport",50,"Personhood proof"],
+["primus","Other","","Primus Proof",50,"zkTLS-style proof"],["domain","Other","","Own Domain / Site",30,"Web proof"]
 ].map(a=>({id:a[0],cat:a[1],ico:a[2],name:a[3],pts:a[4],desc:a[5]}));
 const URLS={"binance": "https://www.binance.com", "bybit": "https://www.bybit.com", "okx": "https://www.okx.com", "coinbase": "https://www.coinbase.com", "kucoin": "https://www.kucoin.com", "x": "https://x.com", "github": "https://github.com/login", "discord": "https://discord.com/login", "telegram": "https://web.telegram.org", "youtube": "https://www.youtube.com", "chatgpt": "https://chatgpt.com", "gemini": "https://gemini.google.com", "claude": "https://claude.ai", "agent": "https://platform.openai.com", "email": "https://mail.google.com", "passport": "https://passport.gitcoin.co", "primus": "https://app.primuslabs.xyz", "domain": "https://dash.cloudflare.com"};
 const CHAINS={"eth": "0x1", "base": "0x2105", "bnb": "0x38", "polygon": "0x89", "arbitrum": "0xa4b1", "ens": "0x1"};
 PROOFS.forEach(p=>{p.url=URLS[p.id]||null;p.chain=CHAINS[p.id]||null});
+/* Brand logo marks (inline SVG) — proof cards e emoji na, prottekta nijer logo */
+const LOGOS={
+binance:`<rect width="48" height="48" fill="#12161c"/><g fill="#F0B90B"><polygon points="24,5 29,10 24,15 19,10"/><polygon points="24,33 29,38 24,43 19,38"/><polygon points="5,24 10,19 15,24 10,29"/><polygon points="33,24 38,19 43,24 38,29"/><polygon points="24,16 32,24 24,32 16,24"/></g>`,
+bybit:`<rect width="48" height="48" fill="#17181e"/><text x="7" y="34" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="900" font-style="italic" fill="#fff">by</text><rect x="33" y="12" width="5" height="24" rx="2" fill="#F7A600" transform="rotate(18 35 24)"/>`,
+okx:`<rect width="48" height="48" fill="#000"/><g fill="#fff"><rect x="8" y="8" width="9" height="9"/><rect x="8" y="20" width="9" height="9"/><rect x="8" y="32" width="9" height="9"/><rect x="20" y="20" width="9" height="9"/><rect x="32" y="8" width="9" height="9"/><rect x="32" y="32" width="9" height="9"/></g>`,
+coinbase:`<rect width="48" height="48" fill="#0052FF"/><circle cx="24" cy="24" r="14" fill="#fff"/><rect x="24" y="20" width="15" height="8" fill="#0052FF"/>`,
+kucoin:`<rect width="48" height="48" fill="#24AE8F"/><polygon points="14,9 21,9 21,20 32,9 40,9 27,23 40,39 31,39 21,28 21,39 14,39" fill="#fff"/>`,
+eth:`<rect width="48" height="48" fill="#3c3c4d"/><polygon points="24,5 35,24 24,31 13,24" fill="#8a92b2"/><polygon points="24,5 35,24 24,19" fill="#c9cede"/><polygon points="13,27 24,34 35,27 24,44" fill="#627eea"/>`,
+base:`<rect width="48" height="48" fill="#0052FF"/><circle cx="24" cy="24" r="15" fill="#fff"/><rect x="9" y="20.5" width="30" height="7" fill="#0052FF"/>`,
+bnb:`<rect width="48" height="48" fill="#F0B90B"/><g fill="#12161c"><polygon points="24,10 29,15 24,20 19,15"/><polygon points="24,28 29,33 24,38 19,33"/><polygon points="10,24 15,19 20,24 15,29"/><polygon points="28,24 33,19 38,24 33,29"/><circle cx="24" cy="24" r="3.4"/></g>`,
+polygon:`<rect width="48" height="48" fill="#8247E5"/><polygon points="24,7 39,15 39,33 24,41 9,33 9,15" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><polygon points="17,30 17,19 24,25 31,19 31,30" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>`,
+arbitrum:`<rect width="48" height="48" fill="#213147"/><polygon points="24,7 41,39 32,39 24,22 16,39 7,39" fill="#28A0F0"/><polygon points="24,22 29,32 19,32" fill="#fff"/>`,
+solana:`<rect width="48" height="48" fill="#000"/><defs><linearGradient id="solg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFA3"/><stop offset="1" stop-color="#DC1FFF"/></linearGradient></defs><g fill="url(#solg)"><polygon points="14,11 38,11 34,17 10,17"/><polygon points="14,21 38,21 34,27 10,27"/><polygon points="14,31 38,31 34,37 10,37"/></g>`,
+ens:`<defs><linearGradient id="ensg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5298FF"/><stop offset="1" stop-color="#A457FF"/></linearGradient></defs><rect width="48" height="48" fill="url(#ensg)"/><text x="24" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="900" fill="#fff">ENS</text>`,
+x:`<rect width="48" height="48" fill="#000"/><polygon points="10,8 17,8 24,18 32,8 39,8 28,22 40,40 33,40 25,29 16,40 9,40 21,25" fill="#fff"/>`,
+github:`<rect width="48" height="48" fill="#24292f"/><g fill="#fff"><polygon points="15,8 20,13 13,15"/><polygon points="33,8 28,13 35,15"/><circle cx="24" cy="22" r="12"/><rect x="19" y="30" width="10" height="11" rx="4"/></g><circle cx="19.5" cy="21" r="2" fill="#24292f"/><circle cx="28.5" cy="21" r="2" fill="#24292f"/>`,
+discord:`<rect width="48" height="48" fill="#5865F2"/><path d="M13 14 Q24 9 35 14 L38 33 Q33 37 29 37 L27 34 Q24 35 21 34 L19 37 Q15 37 10 33 Z" fill="#fff"/><circle cx="18.5" cy="25" r="2.6" fill="#5865F2"/><circle cx="29.5" cy="25" r="2.6" fill="#5865F2"/>`,
+telegram:`<rect width="48" height="48" fill="#229ED9"/><polygon points="40,9 9,21 19,25 22,37 28,29 37,36" fill="#fff"/><polygon points="19,25 40,9 23,31 22,37" fill="#cfe9f7"/>`,
+youtube:`<rect width="48" height="48" fill="#0f0f0f"/><rect x="5" y="12" width="38" height="24" rx="7" fill="#FF0000"/><polygon points="20,18 32,24 20,30" fill="#fff"/>`,
+chatgpt:`<rect width="48" height="48" fill="#10A37F"/><g fill="none" stroke="#fff" stroke-width="3.6"><rect x="18" y="9" width="12" height="20" rx="6"/><rect x="18" y="9" width="12" height="20" rx="6" transform="rotate(60 24 24)"/><rect x="18" y="9" width="12" height="20" rx="6" transform="rotate(120 24 24)"/></g>`,
+gemini:`<rect width="48" height="48" fill="#14172e"/><defs><linearGradient id="gemg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path d="M24 5 Q27 19 43 24 Q27 29 24 43 Q21 29 5 24 Q21 19 24 5Z" fill="url(#gemg)"/>`,
+claude:`<rect width="48" height="48" fill="#F5EFE6"/><g stroke="#D97757" stroke-width="4.4" stroke-linecap="round"><line x1="24" y1="24" x2="24" y2="8"/><line x1="24" y1="24" x2="38" y2="16"/><line x1="24" y1="24" x2="40" y2="30"/><line x1="24" y1="24" x2="30" y2="40"/><line x1="24" y1="24" x2="16" y2="39"/><line x1="24" y1="24" x2="8" y2="29"/><line x1="24" y1="24" x2="11" y2="14"/></g>`,
+agent:`<defs><linearGradient id="agg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="48" height="48" fill="url(#agg)"/><line x1="24" y1="8" x2="24" y2="15" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="7" r="3" fill="#fff"/><rect x="11" y="15" width="26" height="21" rx="7" fill="#fff"/><circle cx="19" cy="25" r="2.8" fill="#6d28d9"/><circle cx="29" cy="25" r="2.8" fill="#6d28d9"/><rect x="19" y="31" width="10" height="2.6" rx="1.3" fill="#6d28d9"/>`,
+email:`<rect width="48" height="48" fill="#fff"/><rect x="7" y="13" width="34" height="23" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/><polygon points="7,14 24,28 41,14 41,20 24,33 7,20" fill="#EA4335"/><rect x="7" y="13" width="4" height="23" fill="#4285F4"/><rect x="37" y="13" width="4" height="23" fill="#34A853"/><rect x="7" y="33" width="34" height="3" fill="#FBBC04"/>`,
+passport:`<rect width="48" height="48" fill="#0e0333"/><path d="M24 6 L38 11 V24 Q38 36 24 42 Q10 36 10 24 V11 Z" fill="#02E2AC"/><text x="24" y="31" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="900" fill="#0e0333">G</text>`,
+primus:`<rect width="48" height="48" fill="#FD4C00"/><path d="M24 6 L38 11 V24 Q38 36 24 42 Q10 36 10 24 V11 Z" fill="#fff"/><text x="24" y="32" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="900" fill="#FD4C00">P</text>`,
+domain:`<rect width="48" height="48" fill="#0284c7"/><g fill="none" stroke="#fff" stroke-width="2.8"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="7" ry="15"/><line x1="9" y1="24" x2="39" y2="24"/><path d="M12 15 Q24 20 36 15"/><path d="M12 33 Q24 28 36 33"/></g>`
+};
+function logo(p,cls){return `<span class="brandlogo ${cls||""}" role="img" aria-label="${p.name} logo"><svg viewBox="0 0 48 48" aria-hidden="true">${LOGOS[p.id]||""}</svg></span>`}
+const CATLOGO={
+Exchange:`<rect width="48" height="48" fill="#1e293b"/><g fill="none" stroke="#F0B90B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17 H34"/><polygon points="29,10 38,17 29,24" fill="#F0B90B" stroke="none"/><path d="M38 32 H14"/><polygon points="19,25 10,32 19,39" fill="#F0B90B" stroke="none"/></g>`,
+Wallet:`<rect width="48" height="48" fill="#1e293b"/><rect x="7" y="13" width="34" height="24" rx="6" fill="#8B5CF6"/><rect x="7" y="18" width="34" height="5" fill="#06B6D4"/><circle cx="33" cy="30" r="3" fill="#fff"/>`,
+Social:`<rect width="48" height="48" fill="#1e293b"/><circle cx="18" cy="18" r="6" fill="#38bdf8"/><circle cx="32" cy="20" r="5" fill="#a78bfa"/><path d="M7 39 Q18 28 29 39" fill="#38bdf8"/><path d="M27 39 Q34 31 42 39" fill="#a78bfa"/>`,
+AI:`<rect width="48" height="48" fill="#1e293b"/><rect x="14" y="14" width="20" height="20" rx="4" fill="#10A37F"/><rect x="20" y="20" width="8" height="8" rx="2" fill="#fff"/><g stroke="#67e8f9" stroke-width="3" stroke-linecap="round"><line x1="19" y1="8" x2="19" y2="13"/><line x1="29" y1="8" x2="29" y2="13"/><line x1="19" y1="35" x2="19" y2="40"/><line x1="29" y1="35" x2="29" y2="40"/><line x1="8" y1="19" x2="13" y2="19"/><line x1="8" y1="29" x2="13" y2="29"/><line x1="35" y1="19" x2="40" y2="19"/><line x1="35" y1="29" x2="40" y2="29"/></g>`,
+Other:`<rect width="48" height="48" fill="#1e293b"/><path d="M24 6 L38 11 V24 Q38 36 24 42 Q10 36 10 24 V11 Z" fill="#02E2AC"/><polyline points="17,24 22,29 32,18" fill="none" stroke="#0e0333" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`};
+function catLogo(c){return `<span class="brandlogo cat" role="img" aria-label="${c} logo"><svg viewBox="0 0 48 48" aria-hidden="true">${CATLOGO[c]||""}</svg></span>`}
+
 const LEVELS=[[0,"Newcomer"],[100,"Verified Human"],[250,"Web3 Citizen"],[450,"Proof Master"],[650,"Identity Elite"],[850,"NOPA Legend"]];
 const BADGES=[["🌱","First Proof",1],["🛡️","5 Proofs",5],["⭐","Score 250",0,250],["🔥","Score 500",0,500],["👑","Score 850",0,850],["🏆","All Categories",0,0,1]];
 let S=JSON.parse(localStorage.getItem("nopa")||"{}");S.proofs=S.proofs||{};S.profile=S.profile||{};
@@ -73,20 +110,20 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 $("catChips").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" onclick="setCat('${c}')">${c}</button>`).join("");
 function setCat(c){cat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.textContent===c));renderProofs()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const CATMETA={Exchange:["🔁","Exchange accounts"],Wallet:["👛","Wallet • multi-chain"],Social:["🌐","Social reputation"],AI:["🤖","AI accounts"],Other:["🛂","More proofs"]};
+const CATMETA={Exchange:["Exchange accounts"],Wallet:["Wallet • multi-chain"],Social:["Social reputation"],AI:["AI accounts"],Other:["More proofs"]};
 function proofCard(p){return `
-<div class="card proof ${S.proofs[p.id]?"done":""}"><div class="ico">${p.ico}</div>
+<div class="card proof ${S.proofs[p.id]?"done":""}"><div class="ico">${logo(p)}</div>
 <div class="meta"><h3>${p.name}</h3><small>${p.desc}${S.proofs[p.id]?" • ✅ Connected":""}</small></div>
 <div><div class="pts">+${p.pts}</div><button class="verify" onclick="openProof('${p.id}')">${S.proofs[p.id]?"Connected ✓":S.account?"Connect":"🔐 Login to Connect"}</button></div></div>`}
 function renderProofs(){const cats=cat==="All"?CATS.slice(1):[cat];
 $("proofGrid").innerHTML=cats.map(c=>{const list=PROOFS.filter(p=>p.cat===c);
 const done=list.filter(p=>S.proofs[p.id]).length;
-return `<div class="catsec"><div class="cathead"><span>${CATMETA[c][0]} ${c}</span><small>${CATMETA[c][1]} • ${done}/${list.length} connected</small><span class="line"></span></div>
+return `<div class="catsec"><div class="cathead"><span>${catLogo(c)} ${c}</span><small>${CATMETA[c][0]} • ${done}/${list.length} connected</small><span class="line"></span></div>
 <div class="grid">${list.map(proofCard).join("")}</div></div>`}).join("")}
 let pendingConnect=false;
 function needLogin(){if(S.account)return false;toast("🔐 Age login koro — login chara connect hobe na");go("login");return true}
 function openProof(id){if(needLogin())return;current=PROOFS.find(p=>p.id===id);pendingConnect=false;
-$("mTitle").textContent=current.ico+" Connect "+current.name;
+$("mTitle").innerHTML=logo(current,"md")+"Connect "+esc(current.name);
 $("mSub").textContent="+"+current.pts+" points • "+current.desc;
 $("mDisconnect").hidden=!S.proofs[current.id];
 if(S.proofs[current.id]){$("mSteps").innerHTML=`<div class="step"><div class="n">✓</div><p><b style="color:#fff">Connected</b><br>${esc(S.proofs[current.id])}</p></div>`;
@@ -197,9 +234,9 @@ const connected=SETTINGS_SOCIAL.filter(p=>S.proofs[p.id]);
 const got=connected.reduce((t,p)=>t+p.pts,0),tot=SETTINGS_SOCIAL.reduce((t,p)=>t+p.pts,0);
 $("settingsSummary").innerHTML=`<div class="ico">🌐</div><h3>Connected social accounts: ${connected.length} / ${SETTINGS_SOCIAL.length}</h3>
 <p>Social score: <b style="color:#67e8f9">${got}/${tot} points</b> • Total Identity Score: <b style="color:#fff">${score()}/1000</b> (${level(score())[1]})</p>
-<div class="connlist">${connected.length?connected.map(p=>`<span>${p.ico} ${p.name} ✅ +${p.pts}</span>`).join(""):`<span style="border-color:var(--line);background:#ffffff10;color:var(--mut)">No social account connected yet</span>`}</div>`;
+<div class="connlist">${connected.length?connected.map(p=>`<span>${logo(p,"sm")}${p.name} ✅ +${p.pts}</span>`).join(""):`<span style="border-color:var(--line);background:#ffffff10;color:var(--mut)">No social account connected yet</span>`}</div>`;
 grid.innerHTML=SETTINGS_SOCIAL.map(p=>{const on=!!S.proofs[p.id],pend=pendingSocial===p.id;
-return `<div class="card socrow ${on?"done":""}"><div class="ico">${p.ico}</div>
+return `<div class="card socrow ${on?"done":""}"><div class="ico">${logo(p)}</div>
 <div class="meta"><h3>${p.name}</h3><small>${p.desc}${on?" • ✅ Connected":" • Not connected"}</small></div>
 <div style="text-align:right"><div class="pts">+${p.pts}</div>
 ${on?`<button class="disc" onclick="disconnectSocial('${p.id}')">Disconnect</button>`
@@ -309,3 +346,18 @@ $("chatSend").onclick=sendChat;
 $("chatIn").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
 $("quickQ").innerHTML=QUICK.map(q=>`<button class="chip" onclick="document.getElementById('chatIn').value=this.textContent;sendChat()">${q}</button>`).join("");
 bubble("👋 Hi! I'm NOPA AI. Ask in English, Roman Bengali or Bengali — score, proofs, wallet, chains, social, AI, safety, sob bisoye bistarito answer dibo. / সব বিষয়ে বিস্তারিত উত্তর দিবো।",0);
+
+// Home mascot: click -> speech bubble + voice + mukh/hat/soril sync animation
+let mascotTimer=null,mascotMouthTimer=null;
+function mascotSpeak(){const msg="Hi i am Novel p, welcome to Nopa, proof your Web3 Score. I hope you are real human.";
+const bub=$("mascotBubble"),btn=$("mascotBtn");bub.textContent=msg;bub.hidden=false;btn.classList.add("talking");
+clearTimeout(mascotTimer);clearInterval(mascotMouthTimer);
+// mukh movement: syllable moto open-close (voice boundary ele aro sync pulse)
+const mouth=btn.querySelector(".mmouth");
+mascotMouthTimer=setInterval(()=>{if(mouth)mouth.style.setProperty("--mouth",(0.25+Math.random()*1.15).toFixed(2))},165);
+const stop=()=>{btn.classList.remove("talking");clearInterval(mascotMouthTimer);if(mouth)mouth.style.setProperty("--mouth",".25");
+mascotTimer=setTimeout(()=>{bub.hidden=true},3500)};
+try{if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang="en-US";u.rate=.95;u.pitch=1.1;
+const v=speechSynthesis.getVoices().find(x=>/^en[-_]/i.test(x.lang));if(v)u.voice=v;
+u.onboundary=()=>{if(mouth)mouth.style.setProperty("--mouth","1.45")};u.onend=stop;u.onerror=stop;speechSynthesis.speak(u);
+mascotTimer=setTimeout(stop,9000)}else mascotTimer=setTimeout(stop,5000)}catch(e){mascotTimer=setTimeout(stop,5000)}}
