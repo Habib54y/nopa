@@ -20,18 +20,32 @@ header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px
 .logo3d{width:52px;height:52px;flex:0 0 52px;position:relative;animation:float 4s ease-in-out infinite}
 .logoimg{height:56px;width:auto;max-width:150px;object-fit:contain;border-radius:14px;filter:drop-shadow(0 8px 18px rgba(139,92,246,.45))}
 .logoimg.big{height:auto;width:min(300px,78vw);max-width:300px}
-.logoimg.menu{height:auto;width:190px;max-width:100%}
+.logoimg.menu{height:auto;width:92px;max-width:100%}
 .logo3d .face{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;font-size:30px;font-weight:900;font-family:"Arial Black",Arial;background:linear-gradient(135deg,#a78bfa,#8b5cf6 40%,#06b6d4);box-shadow:0 10px 24px rgba(139,92,246,.55),inset 0 2px 3px #ffffff88,inset 0 -8px 14px #0006;text-shadow:2px 3px 0 #0007;transform:rotateX(8deg) rotateY(-12deg)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .brand b{font-size:26px;letter-spacing:4px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{display:block;color:var(--mut);letter-spacing:2px;font-size:10px;text-transform:uppercase}
 .sp{flex:1}.scorepill{background:linear-gradient(135deg,#8b5cf633,#06b6d433);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:800;white-space:nowrap}
 .dots{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:24px}
-.menu{position:fixed;top:74px;right:14px;z-index:60;width:min(300px,88vw);background:#12142e;border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 24px 60px #000c}
-.menu[hidden]{display:none}
-.menu button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;color:var(--txt);padding:14px;border-radius:14px;font-weight:700}
-.menu button:hover,.menu button.on{background:linear-gradient(90deg,#8b5cf633,#06b6d422)}
-.menu small{display:block;color:var(--mut);font-weight:500}
+.dots{box-shadow:0 6px 0 #1e1b4b,0 12px 22px #0009,inset 0 1px #fff3;transition:.15s}.dots:active{transform:translateY(4px);box-shadow:0 2px 0 #1e1b4b,0 8px 16px #0009}
+.scrim{position:fixed;inset:0;z-index:59;background:#02030acc;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s}.scrim.on{opacity:1;pointer-events:auto}
+.menu{position:fixed;top:0;right:0;z-index:60;width:min(218px,72vw);height:100dvh;overflow-y:auto;padding:16px 12px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(165deg,#1b1e45f2,#0b0d24f5 55%,#071a26f2);border-left:1px solid #8b5cf688;border-radius:26px 0 0 26px;box-shadow:-18px 0 45px #000d,-4px 0 0 #06b6d433,inset 1px 0 #fff2,inset 0 1px #fff2;transform:translateX(105%) perspective(700px) rotateY(-7deg);transform-origin:right center;transition:transform .32s cubic-bezier(.2,.9,.25,1.15);scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu.open{transform:translateX(0) perspective(700px) rotateY(0)}
+.menu[hidden]{display:block;visibility:hidden}.menu.open{visibility:visible}
+.menu .mhead{display:flex;align-items:center;gap:8px;padding:2px 4px 12px}.menu .mhead b{letter-spacing:3px;font-size:15px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}.menu .mhead small{display:block;color:var(--mut);font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.menu .mclose{margin-left:auto;width:32px;height:32px;flex:0 0 32px;border-radius:10px;border:1px solid var(--line);background:#ffffff10;color:#fff;font-size:15px;box-shadow:0 4px 0 #14163a}
+.menu button.nav{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid transparent;background:linear-gradient(160deg,#ffffff0d,#ffffff04);color:var(--txt);padding:9px 10px;margin:0 0 7px;border-radius:15px;font-weight:800;font-size:14px;box-shadow:0 5px 0 #10122e,0 10px 18px #0006,inset 0 1px #fff2;transition:.15s}
+.menu button.nav:hover{transform:translateX(-3px)}
+.menu button.nav.on{background:linear-gradient(135deg,#8b5cf6,#2563eb 55%,#06b6d4);border-color:#ffffff44;box-shadow:0 6px 0 #1e1b4b,0 14px 26px #8b5cf655,inset 0 1px #fff6;transform:translateX(-4px)}
+.menu button.nav .mi{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;font-size:17px;border-radius:11px;background:linear-gradient(145deg,#2a2e63,#12142e);box-shadow:inset 0 1px #fff3,inset 0 -5px 8px #0007,0 5px 10px #0007;transform:rotateX(8deg) rotateY(-8deg)}
+.menu button.nav.on .mi{background:linear-gradient(145deg,#ffffff38,#ffffff12)}
+.menu small{display:block;color:var(--mut);font-weight:500;font-size:10.5px;margin-top:1px}.menu button.on small{color:#e0e7ff}
+.menu .mfoot{border-top:1px solid var(--line);margin-top:10px;padding:12px 2px 2px;text-align:center}
+.menu .mfoot .by{color:var(--mut);font-size:10.5px;margin:2px 0 9px;letter-spacing:1px}
+.menu .mlinks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.menu .mlinks a{padding:9px 4px;border:1px solid var(--line);border-radius:12px;font-weight:900;font-size:11.5px;background:linear-gradient(160deg,#1a1d42,#0d0f26);box-shadow:0 4px 0 #10122e,inset 0 1px #fff2}
+@media(max-width:380px){.menu{width:200px}}
 main{max-width:1080px;margin:auto;padding:18px 16px 40px}
 .page{display:none;animation:in .3s ease}.page.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
@@ -86,7 +100,8 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <header><img class="logoimg" src="logo.webp" alt="NOPA logo">
 <div class="brand"><small>Web3 Identity • Proof</small></div>
 <div class="sp"></div><div class="scorepill">⭐ <span class="scoreVal">0</span>/1000</div>
-<button class="dots" id="dotsBtn" aria-label="Open menu">⋮</button></header>
+<button class="dots" id="dotsBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">⋮</button></header>
+<div class="scrim" id="scrim"></div>
 <nav class="menu" id="menu" hidden aria-label="NOPA pages"></nav>
 <main>
 <section class="page" id="page-home">
@@ -110,11 +125,13 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 </div></section>
 <section class="page" id="page-proofs">
 <h2 class="title">🛡️ Proofs</h2><p class="sub">Connect your accounts to raise your Identity Score. No handle typing — tap Connect, log in on the official site, then confirm here. Pick a category:</p>
+<div class="card" id="gateProofs" style="text-align:center;margin-bottom:14px;border-color:#f59e0b88" hidden><div class="ico">🔐</div><h3>Login first</h3><p>Proof connect korte age login lagbe. Login chara social / exchange / wallet / AI — kono connect hobe na, score o barbe na.</p><br><button class="btn" onclick="go('login')">🔐 Login / Sign Up</button></div>
 <div class="chips" id="catChips"></div><div id="proofGrid"></div>
 <div class="note">Wallet proofs connect for real through your wallet app. Exchange / Social / AI proofs open the official site to log in, then you confirm here — real OAuth/API verification is coming, so in v1 the connection is recorded locally on this device. NOPA never asks for your password, seed phrase or private key.</div>
 </section>
 <section class="page" id="page-score">
 <h2 class="title">⭐ Identity Score</h2><p class="sub">Your NOPA score, level and badges.</p>
+<div class="card" id="gateScore" style="text-align:center;margin-bottom:14px;border-color:#f59e0b88" hidden><div class="ico">🔐</div><h3>Login first</h3><p>Proof connect korte age login lagbe. Login chara social / exchange / wallet / AI — kono connect hobe na, score o barbe na.</p><br><button class="btn" onclick="go('login')">🔐 Login / Sign Up</button></div>
 <div class="card gaugebox">
 <svg class="gauge" viewBox="0 0 200 120"><path d="M20 105 A85 85 0 0 1 180 105" fill="none" stroke="#262a52" stroke-width="16" stroke-linecap="round"/>
 <path id="gaugeArc" d="M20 105 A85 85 0 0 1 180 105" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="267" stroke-dashoffset="267"/>
@@ -125,14 +142,48 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <h3 style="margin:22px 0 12px">Category score</h3><div id="catScores"></div>
 <h3 style="margin:22px 0 12px">🏆 Badges</h3><div class="badges" id="badgeGrid"></div>
 </section>
+<section class="page" id="page-login">
+<h2 class="title">🔐 Login / Sign Up</h2><p class="sub">Wallet login, username account, or connect Google / X / GitHub.</p>
+<div class="card" id="accountState" style="text-align:center;margin-bottom:14px"></div>
+<div class="grid">
+<div class="card"><div class="ico">👛</div><h3>Wallet Login</h3><p>Login with your Web3 wallet. NOPA only reads your public address — never seed phrase or private key.</p><br>
+<button class="btn" id="walletLoginBtn" style="width:100%">👛 Login with Wallet</button></div>
+<div class="card"><div class="ico">✍️</div><h3>Create Username Account</h3><p>Sign up with a username on this device. No password needed in v1.</p>
+<label>Display name</label><input id="suName" placeholder="Your name" autocomplete="name">
+<label>Username</label><input id="suUser" placeholder="username" autocomplete="username">
+<button class="btn" id="signupBtn" style="width:100%">Create Account</button>
+<label style="margin-top:10px;display:block">Already have username? Login</label>
+<input id="liUser" placeholder="your username" autocomplete="username">
+<button class="btn ghost" id="loginBtn" style="width:100%">Login with Username</button></div>
+<div class="card"><div class="ico">🌐</div><h3>Connect Account</h3><p>Connect with official accounts. Login happens on the official site — NOPA never sees your password.</p><br>
+<button class="btn" data-social="google" style="width:100%;background:linear-gradient(135deg,#ea4335,#f59e0b)">G&nbsp; Connect Google</button>
+<button class="btn" data-social="x" style="width:100%;background:linear-gradient(135deg,#111,#374151)">𝕏&nbsp; Connect X</button>
+<button class="btn" data-social="github" style="width:100%;background:linear-gradient(135deg,#24292f,#6e5494)">🐙 Connect GitHub</button>
+<div id="socialState" style="margin-top:10px"></div></div>
+</div>
+<div class="note">Honest v1 account: your NOPA account, username, wallet address and connected-account stamps are stored only in this browser (localStorage) — there is no server account yet, so logging in on another phone will not restore it. Real server login + OAuth verification is on the roadmap. Never enter seed phrase, private key or password anywhere in NOPA.</div>
+</section>
 <section class="page" id="page-profile">
-<h2 class="title">👤 Profile</h2><p class="sub">Your NOPA profile on this device.</p>
-<div class="card"><label>Display name</label><input id="nameIn" placeholder="Your name">
-<label>Username</label><input id="userIn" placeholder="@username">
+<h2 class="title">👤 Profile</h2><p class="sub">Your NOPA profile — username, email and photo.</p>
+<div class="card" style="text-align:center">
+<img id="pfPhoto" alt="Profile photo" style="width:128px;height:128px;border-radius:50%;object-fit:cover;border:3px solid #8b5cf6;box-shadow:0 14px 30px #0009,0 0 0 6px #8b5cf633;background:#171a3d">
+<h3 id="pfName" style="font-size:26px;margin-top:12px">—</h3>
+<p id="pfUser" style="color:#67e8f9;font-weight:900">@username</p>
+<p id="pfEmail" style="color:var(--mut)">email</p>
+<p id="pfBio" style="color:var(--mut);margin-top:6px"></p>
+<p style="margin-top:8px">⭐ <b class="scoreVal">0</b>/1000 • <b class="levelVal">Newcomer</b></p>
+<br><button class="btn" id="editProfile">✏️ Edit Profile</button></div>
+<div class="card" id="profileForm" hidden style="margin-top:14px">
+<label>Profile photo</label>
+<input type="file" id="photoIn" accept="image/*">
+<label>Display name</label><input id="nameIn" placeholder="Your name" autocomplete="name">
+<label>Username</label><input id="userIn" placeholder="@username" autocomplete="username">
+<label>Email</label><input id="emailIn" type="email" placeholder="you@example.com" autocomplete="email">
 <label>Bio</label><input id="bioIn" placeholder="Web3 builder...">
-<button class="btn" id="saveProfile">Save Profile</button>
-<button class="btn ghost" id="resetBtn">Reset Score</button>
-<p class="note">Profile and proofs are stored only in this browser (localStorage). Nothing is uploaded.</p></div>
+<button class="btn" id="saveProfile" style="width:100%">💾 Save Profile</button>
+<button class="btn ghost" id="cancelProfile" style="width:100%">Cancel</button>
+<p class="note">Photo, username and email are stored only in this browser (localStorage). Nothing is uploaded. Email is for your profile display — NOPA never sends mail or asks your password.</p></div>
+<div class="card" style="margin-top:14px"><button class="btn ghost" id="resetBtn">Reset Score</button></div>
 </section>
 <section class="page" id="page-about">
 <h2 class="title">ℹ️ About NOPA</h2><p class="sub">All project details in one place.</p>
