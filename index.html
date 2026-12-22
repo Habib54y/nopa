@@ -111,7 +111,7 @@ footer .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin
 footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999px;font-weight:900;color:#fff;background:var(--card)}
 .modal{position:fixed;inset:0;z-index:80;background:#000a;display:grid;place-items:end center;padding:14px}
 .modal[hidden]{display:none}
-.sheet{width:min(520px,100%);background:#12142e;border:1px solid var(--line);border-radius:24px;padding:22px}
+.sheet{width:min(520px,100%);max-height:92dvh;overflow-y:auto;background:#12142e;border:1px solid var(--line);border-radius:24px;padding:22px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;background:#14532d;color:#fff;padding:13px 18px;border-radius:999px;font-weight:900}
 .toast[hidden]{display:none}
 .step{display:flex;gap:12px;align-items:center;background:#0a0c20;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.step .n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--v),var(--c))}.step p{flex:1;color:var(--mut);font-size:14px;line-height:1.5}.step button{white-space:nowrap}.step button:disabled{opacity:.4;cursor:not-allowed}
@@ -251,7 +251,7 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <h2 class="title">💬 Help — Live Chat</h2><p class="sub">Ask NOPA AI anything about score, proofs, wallet, chains, social or AI proofs.</p>
 <div class="card"><div id="chatBox" style="display:flex;flex-direction:column;gap:10px;max-height:52dvh;overflow:auto;padding:4px"></div>
 <div class="chips" id="quickQ"></div>
-<div style="display:flex;gap:8px"><input id="chatIn" placeholder="Ask about NOPA..." style="flex:1" autocomplete="off">
+<div style="display:flex;gap:8px"><input id="chatIn" placeholder="Ask about NOPA..." style="flex:1;min-width:0" autocomplete="off">
 <button class="btn" id="chatSend">Send</button></div>
 <p class="note">NOPA AI runs locally in your browser and answers project questions instantly. No data leaves your device.</p></div>
 <div class="card" style="margin-top:14px;text-align:center">
@@ -283,12 +283,12 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <div class="links"><a href="https://x.com/Novelp99" target="_blank" rel="noopener">𝕏 @Novelp99</a>
 <a href="https://github.com/Habib54y" target="_blank" rel="noopener">GitHub Habib54y</a></div>
 <small>© 2026 NOPA • Web3 Identity &amp; Proof • Demo v1, local scoring</small></footer>
-<div class="modal" id="modal" hidden><div class="sheet">
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet">
 <h3 id="mTitle">Connect proof</h3><p class="sub" id="mSub"></p>
 <div id="mSteps"></div>
 <p class="note" id="mNote"></p>
 <button class="btn ghost" id="mDisconnect" style="width:100%" hidden>Disconnect</button>
 <button class="btn ghost" id="mClose" style="width:100%">Close</button></div></div>
 <div class="toast" id="toast" hidden></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261222qa"></script>
 </body></html>

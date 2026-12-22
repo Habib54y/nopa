@@ -90,7 +90,7 @@ passport:`<rect width="48" height="48" fill="#0e0333"/><path d="M24 6 L38 11 V24
 primus:`<rect width="48" height="48" fill="#FD4C00"/><path d="M24 6 L38 11 V24 Q38 36 24 42 Q10 36 10 24 V11 Z" fill="#fff"/><text x="24" y="32" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="900" fill="#FD4C00">P</text>`,
 domain:`<rect width="48" height="48" fill="#0284c7"/><g fill="none" stroke="#fff" stroke-width="2.8"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="7" ry="15"/><line x1="9" y1="24" x2="39" y2="24"/><path d="M12 15 Q24 20 36 15"/><path d="M12 33 Q24 28 36 33"/></g>`
 };
-function logo(p,cls){return `<span class="brandlogo ${cls||""}" role="img" aria-label="${p.name} logo"><svg viewBox="0 0 48 48" aria-hidden="true">${LOGOS[p.id]||""}</svg></span>`}
+let logoUid=0;function logo(p,cls){const u=++logoUid;const svg=(LOGOS[p.id]||"").replace(/id="([a-z]+)"/g,`id="$1${u}"`).replace(/url\(#([a-z]+)\)/g,`url(#$1${u})`);return `<span class="brandlogo ${cls||""}" role="img" aria-label="${p.name} logo"><svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg></span>`}
 const CATLOGO={
 Exchange:`<rect width="48" height="48" fill="#1e293b"/><g fill="none" stroke="#F0B90B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17 H34"/><polygon points="29,10 38,17 29,24" fill="#F0B90B" stroke="none"/><path d="M38 32 H14"/><polygon points="19,25 10,32 19,39" fill="#F0B90B" stroke="none"/></g>`,
 Wallet:`<rect width="48" height="48" fill="#1e293b"/><rect x="7" y="13" width="34" height="24" rx="6" fill="#8B5CF6"/><rect x="7" y="18" width="34" height="5" fill="#06B6D4"/><circle cx="33" cy="30" r="3" fill="#fff"/>`,
@@ -101,16 +101,17 @@ function catLogo(c){return `<span class="brandlogo cat" role="img" aria-label="$
 
 const LEVELS=[[0,"Newcomer"],[100,"Verified Human"],[250,"Web3 Citizen"],[450,"Proof Master"],[650,"Identity Elite"],[850,"NOPA Legend"]];
 const BADGES=[["🌱","First Proof",1],["🛡️","5 Proofs",5],["⭐","Score 250",0,250],["🔥","Score 500",0,500],["👑","Score 850",0,850],["🏆","All Categories",0,0,1]];
-let S=JSON.parse(localStorage.getItem("nopa")||"{}");S.proofs=S.proofs||{};S.profile=S.profile||{};
+let S={};try{S=JSON.parse(localStorage.getItem("nopa")||"{}")||{}}catch(e){S={}}S.proofs=S.proofs||{};S.profile=S.profile||{};S.account=S.account||null;S.social=S.social||{};S.accounts=S.accounts||{};
 let cat="All",current=null;const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem("nopa",JSON.stringify(S));
 const score=()=>PROOFS.reduce((t,p)=>t+(S.proofs[p.id]?p.pts:0),0);
 const level=s=>{let l=LEVELS[0];for(const x of LEVELS)if(s>=x[0])l=x;return l};
-function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,2600)}
-function go(id){if(!PAGES.some(p=>p[0]===id))id="home";
+let toastTimer=null;function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2600)}
+function go(id,fromHash){if(!PAGES.some(p=>p[0]===id))id="home";
 document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+id));
 document.querySelectorAll("#menu button.nav").forEach(b=>b.classList.toggle("on",b.dataset.page===id));
-closeMenu();history.replaceState(null,"","#"+id);window.scrollTo({top:0,behavior:"smooth"})}
+closeMenu();if(fromHash)history.replaceState(null,"","#"+id);else if(location.hash!=="#"+id)history.pushState(null,"","#"+id);window.scrollTo({top:0,behavior:"smooth"})}
+window.addEventListener("hashchange",()=>go((location.hash||"#home").slice(1),true));
 function renderMenu(){const s=score(),done=Object.keys(S.proofs).length;
 const item=id=>{const p=PAGES.find(x=>x[0]===id);return `<button class="nav" data-page="${p[0]}" onclick="go('${p[0]}')"><span class="mi">${navIcon(p[1])}</span><span class="mt">${p[2]}<small>${p[3]}</small></span>${p[0]==="proofs"?`<span class="pill">${done}/${PROOFS.length}</span>`:`<span class="chev">›</span>`}</button>`};
 $("menu").innerHTML=`<div class="mhead"><img src="logo.webp" alt="NOPA logo"><div><b>NOPA</b><small>Identity Passport</small></div><button class="mclose" id="menuClose" aria-label="Close menu">✕</button></div>
@@ -129,9 +130,10 @@ function openMenu(){$("menu").hidden=false;requestAnimationFrame(()=>{$("menu").
 function closeMenu(){$("menu").classList.remove("open");$("scrim").classList.remove("on");$("dotsBtn").setAttribute("aria-expanded","false");setTimeout(()=>{if(!$("menu").classList.contains("open"))$("menu").hidden=true},330)}
 $("dotsBtn").onclick=e=>{e.stopPropagation();$("menu").classList.contains("open")?closeMenu():openMenu()};
 $("scrim").onclick=closeMenu;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();$("modal").hidden=true}});
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").hidden=true});
 $("catChips").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" onclick="setCat('${c}')">${c}</button>`).join("");
-function setCat(c){cat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.textContent===c));renderProofs()}
+function setCat(c){cat=c;document.querySelectorAll("#catChips .chip").forEach(x=>x.classList.toggle("on",x.textContent===c));renderProofs()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CATMETA={Exchange:["Exchange accounts"],Wallet:["Wallet • multi-chain"],Social:["Social reputation"],AI:["AI accounts"],Other:["More proofs"]};
 function proofCard(p){return `
@@ -185,9 +187,9 @@ $("saveProfile").onclick=()=>{const user=$("userIn").value.trim().replace(/^@/,"
 if(user&&!/^[a-z0-9_.-]{3,}$/.test(user)){toast("Username minimum 3: letters, numbers, _ . -");return}
 if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Sothik email dao");return}
 S.profile={name:$("nameIn").value.trim(),user:user?"@"+user:"",email,bio:$("bioIn").value.trim(),photo:pendingPhoto||S.profile.photo||""};
-pendingPhoto=null;if(S.account){S.account.name=S.profile.name||S.account.name;if(user)S.account.user=user}
+pendingPhoto=null;if(S.account){S.account.name=S.profile.name||S.account.name;if(user){S.account.user=user;S.accounts=S.accounts||{};S.accounts[user]={name:S.account.name,user,method:S.account.method||"username"}}}
 save();render();renderAccount();$("profileForm").hidden=true;toast("Profile saved ✅")};
-$("resetBtn").onclick=()=>{if(confirm("Reset NOPA score and proofs on this device?")){S={proofs:{},profile:{}};save();render();toast("Reset done")}};
+$("resetBtn").onclick=()=>{if(needLogin())return;if(confirm("Reset NOPA score and proofs on this device? Account and profile will stay.")){S.proofs={};S.social={};pendingSocial=null;save();render();renderAccount();toast("Score reset done")}};
 $("shareBtn").onclick=async()=>{if(needLogin())return;const txt=`🪪 My NOPA Identity Score: ${score()}/1000 (${level(score())[1]})\n🛡️ Proofs: ${Object.keys(S.proofs).length}\nWelcome to NOPA 👉 https://habib54y.github.io/nopa/`;
 try{await navigator.clipboard.writeText(txt);toast("Score card copied ✅")}catch(e){prompt("Copy your score card:",txt)}};
 function render(){const s=score(),lv=level(s);["gateProofs","gateScore"].forEach(id=>{const e=$(id);if(e)e.hidden=!!S.account});
@@ -210,8 +212,8 @@ return `<div class="card" style="margin-bottom:10px"><b>${c}</b> <span style="fl
 const catsDone=new Set(PROOFS.filter(p=>S.proofs[p.id]).map(p=>p.cat)).size;
 $("badgeGrid").innerHTML=BADGES.map(b=>{const un=b[4]?catsDone>=5:(b[3]?s>=b[3]:Object.keys(S.proofs).length>=b[2]);
 return `<div class="card badge ${un?"un":""}"><div class="ico">${b[0]}</div><h3>${b[1]}</h3><p>${un?"Unlocked ✅":"Locked"}</p></div>`}).join("");
-renderProofs();try{renderSettings()}catch(e){}try{renderMenu()}catch(e){}}
-render();go((location.hash||"#home").slice(1));
+renderProofs();try{renderSettings()}catch(e){}try{renderMenu()}catch(e){}try{renderAccount()}catch(e){}}
+render();go((location.hash||"#home").slice(1),true);
 
 
 // NOPA account: wallet login + local username signup + social connect (honest local v1)
@@ -221,8 +223,8 @@ function renderAccount(){const a=S.account,el=$("accountState");if(!el)return;
 el.innerHTML=a?`<div class="ico">✅</div><h3>Logged in as ${esc(a.name||a.user||"NOPA user")}</h3><p>${a.user?"@"+esc(a.user.replace(/^@/,""))+" • ":""}${a.method==="wallet"?"Wallet login":a.method==="username"?"Username account":"Connected account"}${S.wallet?"<br>👛 "+esc(S.wallet.slice(0,6)+"…"+S.wallet.slice(-4)):""}<br>⭐ Score ${score()}/1000 • ${level(score())[1]}</p><br><button class="btn ghost" id="logoutBtn">Logout</button>`
 :`<div class="ico">👋</div><h3>Not logged in yet</h3><p>Create your free NOPA account below — wallet, username, or Google / X / GitHub.</p>`;
 const lo=$("logoutBtn");if(lo)lo.onclick=()=>{S.account=null;save();render();renderProofs();renderAccount();toast("Logged out 👋")};
-$("socialState").innerHTML=Object.keys(SOCIAL).map(k=>`<p style="color:var(--mut);font-size:13px;margin:4px 0">${S.social[k]?"✅":"⚪"} ${SOCIAL[k][0]} ${S.social[k]?"connected":"not connected"}</p>`).join("")}
-function setAccount(a){S.account=a;if(a.name)S.profile.name=a.name;if(a.user)S.profile.user=a.user.startsWith("@")?a.user:"@"+a.user;save();render();renderProofs();renderAccount()}
+$("socialState").innerHTML=Object.keys(SOCIAL).map(k=>`<p style="color:var(--mut);font-size:13px;margin:4px 0">${(S.social||{})[k]?"✅":"⚪"} ${SOCIAL[k][0]} ${(S.social||{})[k]?"connected":"not connected"}</p>`).join("");bindSocialButtons()}
+function setAccount(a){S.account=a;if(a.user){const u=a.user.replace(/^@/,"").toLowerCase();S.accounts=S.accounts||{};S.accounts[u]={name:a.name||u,user:u,method:a.method||"username"}}if(a.name)S.profile.name=a.name;if(a.user)S.profile.user=a.user.startsWith("@")?a.user:"@"+a.user;save();render();renderProofs();renderAccount()}
 $("walletLoginBtn").onclick=async()=>{if(!window.ethereum){toast("No wallet app found — open NOPA in your wallet browser");return}
 try{const acc=await window.ethereum.request({method:"eth_requestAccounts"});S.wallet=acc[0];
 setAccount({method:"wallet",name:S.profile.name||"Wallet User",user:S.profile.user||"",wallet:acc[0],at:Date.now()});
@@ -232,14 +234,21 @@ if(user.length<3){toast("Username minimum 3 characters");return}
 if(!/^[a-z0-9_.-]+$/.test(user)){toast("Username: letters, numbers, _ . - only");return}
 setAccount({method:"username",name:name||user,user,at:Date.now()});toast("Account created 🎉 Welcome @"+user)};
 $("loginBtn").onclick=()=>{const user=$("liUser").value.trim().replace(/^@/,"").toLowerCase();
-if(!S.account||S.account.user!==user){toast("Username not found on this device — sign up first");return}
-toast("Welcome back @"+user+" 👋");renderAccount()};
-document.querySelectorAll("[data-social]").forEach(b=>b.onclick=()=>{const k=b.dataset.social;
-window.open(SOCIAL[k][1],"_blank","noopener");
-b.textContent="✓ I logged in on "+SOCIAL[k][0]+" — Confirm";
-b.onclick=()=>{S.social[k]=true;if(k==="x")S.proofs.x=S.proofs.x||"Connected via X login";if(k==="github")S.proofs.github=S.proofs.github||"Connected via GitHub login";
+const saved=(S.accounts||{})[user]||(S.account&&S.account.user===user?S.account:null);
+if(!saved){toast("Username not found on this device — sign up first");return}
+setAccount({method:saved.method||"username",name:saved.name||user,user,at:Date.now()});
+toast("Welcome back @"+user+" 👋")};
+const SOCIAL_LABEL={google:"G\u00a0 Connect Google",x:"𝕏\u00a0 Connect X",github:"🐙 Connect GitHub"};
+let pendingSocialLogin=null;
+function bindSocialButtons(){document.querySelectorAll("[data-social]").forEach(b=>{const k=b.dataset.social;
+if((S.social||{})[k]){b.textContent="✅ "+SOCIAL[k][0]+" Connected";b.onclick=()=>toast(SOCIAL[k][0]+" already connected ✅");return}
+if(pendingSocialLogin===k){b.textContent="✓ I logged in on "+SOCIAL[k][0]+" — Confirm";
+b.onclick=()=>{pendingSocialLogin=null;S.social[k]=true;if(k==="x")S.proofs.x=S.proofs.x||"Connected via X login";if(k==="github")S.proofs.github=S.proofs.github||"Connected via GitHub login";
 setAccount({method:k,name:S.profile.name||SOCIAL[k][0]+" User",user:S.profile.user||"",at:Date.now()});
-toast(SOCIAL[k][0]+" connected ✅");render()}});
+toast(SOCIAL[k][0]+" connected ✅");render()};return}
+b.textContent=SOCIAL_LABEL[k];
+b.onclick=()=>{window.open(SOCIAL[k][1],"_blank","noopener");pendingSocialLogin=k;bindSocialButtons();
+toast(SOCIAL[k][0]+" official site e login kore Confirm chap dao 👇")}})}
 renderAccount();
 
 
@@ -262,7 +271,7 @@ grid.innerHTML=SETTINGS_SOCIAL.map(p=>{const on=!!S.proofs[p.id],pend=pendingSoc
 return `<div class="card socrow ${on?"done":""}"><div class="ico">${logo(p)}</div>
 <div class="meta"><h3>${p.name}</h3><small>${p.desc}${on?" • ✅ Connected":" • Not connected"}</small></div>
 <div style="text-align:right"><div class="pts">+${p.pts}</div>
-${on?`<button class="disc" onclick="disconnectSocial('${p.id}')">Disconnect</button>`
+${on&&!S.account?`<button class="verify" onclick="needLogin()">🔐 Login</button>`:on?`<button class="disc" onclick="disconnectSocial('${p.id}')">Disconnect</button>`
 :!S.account?`<button class="verify" onclick="needLogin()">🔐 Login to Connect</button>`
 :pend?`<button class="verify" onclick="confirmSocial('${p.id}')">✓ I connected — Verify</button>`
 :`<button class="verify" onclick="connectSocial('${p.id}')">Connect ↗</button>`}
@@ -295,10 +304,6 @@ if(has("score","point","increase","barab","level","স্কোর","পয়�
 `⭐ Your Identity Score is ${s}/1000 — Level: ${lv} (${done}/${PROOFS.length} proofs connected).\n\nHow to increase:\n1) Open ⋮ menu → Proofs\n2) Pick a category: Exchange / Wallet / Social / AI / Other\n3) Tap Connect (no handle typing — you log in on the official site, wallet connects through your wallet app)\n4) Score rises instantly\n\nBiggest proofs: Ethereum wallet +60, Binance +50, Base +50, X +50, GitHub +50, Gitcoin Passport +50, Primus +50.\nLevels: Newcomer (0) → Verified Human (100) → Web3 Citizen (250) → Proof Master (450) → Identity Elite (650) → NOPA Legend (850).`,
 `⭐ Tomar Identity Score ${s}/1000 — Level: ${lv} (${done}/${PROOFS.length} proof connect).\n\nScore barate:\n1) ⋮ menu → Proofs e jao\n2) Category bachai koro: Exchange / Wallet / Social / AI / Other\n3) Connect chap dao (handle type lagbe na — official site e login, wallet app diye connect)\n4) Score sathe sathe barbe\n\nBoro proof gula: Ethereum wallet +60, Binance +50, Base +50, X +50, GitHub +50, Gitcoin Passport +50, Primus +50.\nLevel: Newcomer (0) → Verified Human (100) → Web3 Citizen (250) → Proof Master (450) → Identity Elite (650) → NOPA Legend (850).`,
 `⭐ আপনার Identity Score ${s}/1000 — লেভেল: ${lv} (${done}/${PROOFS.length}টি প্রুফ কানেক্ট)।\n\nস্কোর বাড়াতে:\n১) ⋮ মেনু → Proofs-এ যান\n২) ক্যাটাগরি বাছাই করুন: Exchange / Wallet / Social / AI / Other\n৩) Connect চাপ দিন (হ্যান্ডেল টাইপ লাগবে না — অফিসিয়াল সাইটে লগইন, ওয়ালেট অ্যাপ দিয়ে কানেক্ট)\n৪) স্কোর সাথে সাথে বাড়বে\n\nবড় প্রুফ: Ethereum ওয়ালেট +60, Binance +50, Base +50, X +50, GitHub +50, Gitcoin Passport +50, Primus +50।\nলেভেল: Newcomer (0) → Verified Human (100) → Web3 Citizen (250) → Proof Master (450) → Identity Elite (650) → NOPA Legend (850)।`);
-if(has("proof","stamp","verify","ki ki","ache","প্রুফ","কী কী","আছে"))return T(
-`🛡️ NOPA has ${PROOFS.length} proofs in 5 categories:\n• 🔁 Exchange: Binance +50, Bybit +40, OKX +40, Coinbase +40, KuCoin +30\n• 👛 Wallet: Ethereum +60, Base +50, BNB Chain +40, Polygon +40, Arbitrum +40, Solana +40, ENS +30\n• 🌐 Social: X +50, GitHub +50, Discord +40, Telegram +40, YouTube +30\n• 🤖 AI: ChatGPT +40, Gemini +30, Claude +30, AI Agent +40\n• 🛂 Other: Email +30, Gitcoin Passport +50, Primus +50, Domain +30\n\nTotal possible: 1000. Open ⋮ → Proofs, pick a category bag and tap Connect.`,
-`🛡️ NOPA te ${PROOFS.length} ta proof, 5 category te vag kora:\n• 🔁 Exchange: Binance +50, Bybit +40, OKX +40, Coinbase +40, KuCoin +30\n• 👛 Wallet: Ethereum +60, Base +50, BNB Chain +40, Polygon +40, Arbitrum +40, Solana +40, ENS +30\n• 🌐 Social: X +50, GitHub +50, Discord +40, Telegram +40, YouTube +30\n• 🤖 AI: ChatGPT +40, Gemini +30, Claude +30, AI Agent +40\n• 🛂 Other: Email +30, Gitcoin Passport +50, Primus +50, Domain +30\n\nMot 1000 score. ⋮ → Proofs e giye category bag theke Connect chap dao.`,
-`🛡️ NOPA-তে ${PROOFS.length}টি প্রুফ, ৫টি ক্যাটাগরিতে ভাগ করা:\n• 🔁 Exchange: Binance +50, Bybit +40, OKX +40, Coinbase +40, KuCoin +30\n• 👛 Wallet: Ethereum +60, Base +50, BNB Chain +40, Polygon +40, Arbitrum +40, Solana +40, ENS +30\n• 🌐 Social: X +50, GitHub +50, Discord +40, Telegram +40, YouTube +30\n• 🤖 AI: ChatGPT +40, Gemini +30, Claude +30, AI Agent +40\n• 🛂 Other: Email +30, Gitcoin Passport +50, Primus +50, Domain +30\n\nমোট ১০০০ স্কোর। ⋮ → Proofs-এ গিয়ে ক্যাটাগরি থেকে Connect চাপ দিন।`);
 if(has("wallet","metamask","phantom","address","ওয়ালেট","কানেক্ট"))return T(
 `👛 Wallet connect:\n1) ⋮ → Identity → Connect Wallet\n2) Approve in your wallet app (MetaMask/Trust Wallet etc.)\n3) NOPA only reads your PUBLIC address — never seed phrase/private key\n\nThen ⋮ → Proofs → Wallet: each chain Connect switches your wallet to that network (Ethereum, Base, BNB, Polygon, Arbitrum, ENS). Solana connects via Phantom/Solflare.`,
 `👛 Wallet connect:\n1) ⋮ → Identity → Connect Wallet\n2) Wallet app e approve dao (MetaMask/Trust Wallet)\n3) NOPA sudu PUBLIC address pore — seed phrase/private key kokhono na\n\nTarpor ⋮ → Proofs → Wallet: prottek chain Connect korle wallet sei network e switch hobe (Ethereum, Base, BNB, Polygon, Arbitrum, ENS). Solana Phantom/Solflare diye.`,
@@ -319,6 +324,10 @@ if(has("exchange","binance","bybit","okx","coinbase","kucoin","এক্সচ�
 `🔁 Exchange proofs:\n• Binance +50\n• Bybit +40\n• OKX +40\n• Coinbase +40\n• KuCoin +30\nThey prove you are a real market participant. Connect in ⋮ → Proofs → Exchange — official site opens for login, NOPA never sees your password.`,
 `🔁 Exchange proof gula:\n• Binance +50\n• Bybit +40\n• OKX +40\n• Coinbase +40\n• KuCoin +30\nEgula proman kore tumi real market participant. ⋮ → Proofs → Exchange theke connect koro — official site e login, NOPA password dekhe na.`,
 `🔁 Exchange প্রুফ:\n• Binance +50\n• Bybit +40\n• OKX +40\n• Coinbase +40\n• KuCoin +30\nএগুলো প্রমাণ করে আপনি আসল market participant। ⋮ → Proofs → Exchange থেকে কানেক্ট করুন — অফিসিয়াল সাইটে লগইন, NOPA পাসওয়ার্ড দেখে না।`);
+if(has("proof","stamp","verify","ki ki","ache","প্রুফ","কী কী","আছে"))return T(
+`🛡️ NOPA has ${PROOFS.length} proofs in 5 categories:\n• 🔁 Exchange: Binance +50, Bybit +40, OKX +40, Coinbase +40, KuCoin +30\n• 👛 Wallet: Ethereum +60, Base +50, BNB Chain +40, Polygon +40, Arbitrum +40, Solana +40, ENS +30\n• 🌐 Social: X +50, GitHub +50, Discord +40, Telegram +40, YouTube +30\n• 🤖 AI: ChatGPT +40, Gemini +30, Claude +30, AI Agent +40\n• 🛂 Other: Email +30, Gitcoin Passport +50, Primus +50, Domain +30\n\nTotal possible: 1000. Open ⋮ → Proofs, pick a category bag and tap Connect.`,
+`🛡️ NOPA te ${PROOFS.length} ta proof, 5 category te vag kora:\n• 🔁 Exchange: Binance +50, Bybit +40, OKX +40, Coinbase +40, KuCoin +30\n• 👛 Wallet: Ethereum +60, Base +50, BNB Chain +40, Polygon +40, Arbitrum +40, Solana +40, ENS +30\n• 🌐 Social: X +50, GitHub +50, Discord +40, Telegram +40, YouTube +30\n• 🤖 AI: ChatGPT +40, Gemini +30, Claude +30, AI Agent +40\n• 🛂 Other: Email +30, Gitcoin Passport +50, Primus +50, Domain +30\n\nMot 1000 score. ⋮ → Proofs e giye category bag theke Connect chap dao.`,
+`🛡️ NOPA-তে ${PROOFS.length}টি প্রুফ, ৫টি ক্যাটাগরিতে ভাগ করা:\n• 🔁 Exchange: Binance +50, Bybit +40, OKX +40, Coinbase +40, KuCoin +30\n• 👛 Wallet: Ethereum +60, Base +50, BNB Chain +40, Polygon +40, Arbitrum +40, Solana +40, ENS +30\n• 🌐 Social: X +50, GitHub +50, Discord +40, Telegram +40, YouTube +30\n• 🤖 AI: ChatGPT +40, Gemini +30, Claude +30, AI Agent +40\n• 🛂 Other: Email +30, Gitcoin Passport +50, Primus +50, Domain +30\n\nমোট ১০০০ স্কোর। ⋮ → Proofs-এ গিয়ে ক্যাটাগরি থেকে Connect চাপ দিন।`);
 if(has("safe","seed","private","password","hack","scam","নিরাপদ","সেফ"))return T(
 `🔒 Safety — very important:\n• NOPA NEVER asks seed phrase, private key or password. Anyone asking = scam.\n• Wallet connect only reads your public address.\n• Exchange/Social/AI login happens on the OFFICIAL site, not here.\n• v1: score, profile and proofs stay in this browser (localStorage). Nothing uploaded.\n• Honest label: non-wallet proofs are local stamps until real OAuth/API + zk verification connects.`,
 `🔒 Safety — khub important:\n• NOPA kokhono seed phrase, private key, password chay na. Keu chaile scam.\n• Wallet connect sudu public address pore.\n• Exchange/Social/AI login OFFICIAL site e hoi, ekhane na.\n• v1: score, profile, proof ei browser ei thake (localStorage). Kichu upload hoina.\n• Honest kotha: wallet chara proof gula ekhon local stamp, real OAuth/API + zk verification pore asbe.`,
@@ -378,7 +387,8 @@ clearTimeout(mascotTimer);clearInterval(mascotMouthTimer);
 // mukh movement: syllable moto open-close (voice boundary ele aro sync pulse)
 const mouth=btn.querySelector(".mmouth");
 mascotMouthTimer=setInterval(()=>{if(mouth)mouth.style.setProperty("--mouth",(0.25+Math.random()*1.15).toFixed(2))},165);
-const stop=()=>{btn.classList.remove("talking");clearInterval(mascotMouthTimer);if(mouth)mouth.style.setProperty("--mouth",".25");
+const startedAt=Date.now();let stopped=false;
+const stop=()=>{if(stopped)return;const wait=3400-(Date.now()-startedAt);if(wait>0){setTimeout(stop,wait);return}stopped=true;btn.classList.remove("talking");clearInterval(mascotMouthTimer);if(mouth)mouth.style.setProperty("--mouth",".25");
 mascotTimer=setTimeout(()=>{bub.hidden=true},3500)};
 try{if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang="en-US";u.rate=.95;u.pitch=1.1;
 const v=speechSynthesis.getVoices().find(x=>/^en[-_]/i.test(x.lang));if(v)u.voice=v;
