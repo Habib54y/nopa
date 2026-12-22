@@ -28,7 +28,19 @@ const INTRO=`
 <h2>Start building your passport</h2>
 <p>Getting started takes a minute. Open the <b>⋮ menu</b> at the top of this page. Go to <b>Identity</b> and connect your wallet. Go to <b>Proofs</b> and verify your first stamps — an exchange, a chain, a social account. Watch your gauge rise on the <b>Score</b> page, unlock your first badges, and set your name on the <b>Profile</b> page. Then copy your score card and share it. Welcome to NOPA — prove who you are, and let your identity work for you everywhere in Web3.</p>`;
 document.getElementById("introArticle").innerHTML=INTRO;
-const PAGES=[["home","🏠","Home","Introduction"],["identity","🪪","Identity","Wallet & passport"],["proofs","🛡️","Proofs","Verify & earn score"],["score","⭐","Score","Level & badges"],["login","🔐","Login","Sign up / connect"],["profile","👤","Profile","Your NOPA profile"],["settings","⚙️","Settings","Social accounts"],["help","💬","Help","Live chat AI"],["about","ℹ️","About","What is NOPA"]];
+const PAGES=[["home","home","Home","Introduction"],["identity","id","Identity","Wallet & passport"],["proofs","shield","Proofs","Stamps • verify & earn"],["score","gauge","Score","Level & badges"],["login","lock","Login","Sign up / connect"],["profile","user","Profile","Your NOPA profile"],["settings","sliders","Settings","Social accounts"],["help","chat","Help","Live chat AI"],["about","info","About","What is NOPA"]];
+const MENU_SECTIONS=[["Passport",["home","identity","proofs","score"]],["Account",["login","profile","settings"]],["Support",["help","about"]]];
+const NAVICONS={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-6h5v6"/>',
+id:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 17c.6-1.6 4.8-1.6 5.4 0"/><path d="M14 9.5h4.5M14 13h4.5"/>',
+shield:'<path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6Z"/><path d="m9 11.8 2.2 2.2L15.4 9.6"/>',
+gauge:'<path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.2-4.6"/><circle cx="12" cy="15" r="1.4"/><path d="M3 19h18"/>',
+lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.5"/>',
+user:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 13.8-3.6 15 0"/>',
+sliders:'<path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15.2" cy="7" r="2.1"/><circle cx="9.7" cy="12" r="2.1"/><circle cx="17.2" cy="17" r="2.1"/>',
+chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 14h4.5"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>'};
+const navIcon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAVICONS[k]||""}</svg>`;
 const CATS=["All","Exchange","Wallet","Social","AI","Other"];
 const PROOFS=[
 ["binance","Exchange","","Binance Account",50,"Exchange account proof"],["bybit","Exchange","","Bybit Account",40,"Exchange account proof"],
@@ -98,14 +110,24 @@ function go(id){if(!PAGES.some(p=>p[0]===id))id="home";
 document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+id));
 document.querySelectorAll("#menu button.nav").forEach(b=>b.classList.toggle("on",b.dataset.page===id));
 closeMenu();history.replaceState(null,"","#"+id);window.scrollTo({top:0,behavior:"smooth"})}
-$("menu").innerHTML=`<div class="mhead"><div><b>NOPA</b><small>Menu</small></div><button class="mclose" id="menuClose" aria-label="Close menu">✕</button></div>`+PAGES.map(p=>`<button class="nav" data-page="${p[0]}" onclick="go('${p[0]}')"><span class="mi">${p[1]}</span><span>${p[2]}<small>${p[3]}</small></span></button>`).join("")+`<div class="mfoot">
-<img class="logoimg menu" src="logo.webp" alt="NOPA logo" style="margin:0 auto 2px;display:block"><div class="by">by Novelp99</div>
-<div class="mlinks"><a href="https://github.com/Habib54y" target="_blank" rel="noopener">GitHub<br>Habib54y</a>
-<a href="https://x.com/Novelp99" target="_blank" rel="noopener">𝕏<br>@Novelp99</a></div></div>`;
+function renderMenu(){const s=score(),done=Object.keys(S.proofs).length;
+const item=id=>{const p=PAGES.find(x=>x[0]===id);return `<button class="nav" data-page="${p[0]}" onclick="go('${p[0]}')"><span class="mi">${navIcon(p[1])}</span><span class="mt">${p[2]}<small>${p[3]}</small></span>${p[0]==="proofs"?`<span class="pill">${done}/${PROOFS.length}</span>`:`<span class="chev">›</span>`}</button>`};
+$("menu").innerHTML=`<div class="mhead"><img src="logo.webp" alt="NOPA logo"><div><b>NOPA</b><small>Identity Passport</small></div><button class="mclose" id="menuClose" aria-label="Close menu">✕</button></div>
+<div class="mscore"><div class="lab">Identity Score</div><div class="num">${s} <span>/ 1000</span></div>
+<div class="bar"><i style="width:${s/10}%"></i></div>
+<div class="row"><span class="lvl">${level(s)[1]}</span><span>${done}/${PROOFS.length} proofs</span></div></div>`
++MENU_SECTIONS.map(sec=>`<div class="msec">${sec[0]}</div>`+sec[1].map(item).join("")).join("")
++`<div class="mfoot"><div class="by">Built by <b style="color:#fff">Novelp99</b> 🇧🇩</div>
+<div class="mlinks"><a href="https://github.com/Habib54y" target="_blank" rel="noopener">GitHub · Habib54y<span class="ext">↗</span></a>
+<a href="https://x.com/Novelp99" target="_blank" rel="noopener">𝕏 · @Novelp99<span class="ext">↗</span></a></div></div>`;
+$("menuClose").onclick=closeMenu;
+const cur=(location.hash||"#home").slice(1);
+document.querySelectorAll("#menu button.nav").forEach(b=>b.classList.toggle("on",b.dataset.page===cur))}
+renderMenu();
 function openMenu(){$("menu").hidden=false;requestAnimationFrame(()=>{$("menu").classList.add("open");$("scrim").classList.add("on")});$("dotsBtn").setAttribute("aria-expanded","true")}
 function closeMenu(){$("menu").classList.remove("open");$("scrim").classList.remove("on");$("dotsBtn").setAttribute("aria-expanded","false");setTimeout(()=>{if(!$("menu").classList.contains("open"))$("menu").hidden=true},330)}
 $("dotsBtn").onclick=e=>{e.stopPropagation();$("menu").classList.contains("open")?closeMenu():openMenu()};
-$("menuClose").onclick=closeMenu;$("scrim").onclick=closeMenu;
+$("scrim").onclick=closeMenu;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 $("catChips").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" onclick="setCat('${c}')">${c}</button>`).join("");
 function setCat(c){cat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.textContent===c));renderProofs()}
@@ -187,7 +209,7 @@ return `<div class="card" style="margin-bottom:10px"><b>${c}</b> <span style="fl
 const catsDone=new Set(PROOFS.filter(p=>S.proofs[p.id]).map(p=>p.cat)).size;
 $("badgeGrid").innerHTML=BADGES.map(b=>{const un=b[4]?catsDone>=5:(b[3]?s>=b[3]:Object.keys(S.proofs).length>=b[2]);
 return `<div class="card badge ${un?"un":""}"><div class="ico">${b[0]}</div><h3>${b[1]}</h3><p>${un?"Unlocked ✅":"Locked"}</p></div>`}).join("");
-renderProofs();try{renderSettings()}catch(e){}}
+renderProofs();try{renderSettings()}catch(e){}try{renderMenu()}catch(e){}}
 render();go((location.hash||"#home").slice(1));
 
 
