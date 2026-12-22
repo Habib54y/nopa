@@ -46,6 +46,9 @@ const PROOFS=[
 ["email","Other","📧","Email Verified",30,"Contact proof"],["passport","Other","🛂","Gitcoin Passport",50,"Personhood proof"],
 ["primus","Other","🛡️","Primus Proof",50,"zkTLS-style proof"],["domain","Other","🌍","Own Domain / Site",30,"Web proof"]
 ].map(a=>({id:a[0],cat:a[1],ico:a[2],name:a[3],pts:a[4],desc:a[5]}));
+const URLS={"binance": "https://www.binance.com", "bybit": "https://www.bybit.com", "okx": "https://www.okx.com", "coinbase": "https://www.coinbase.com", "kucoin": "https://www.kucoin.com", "x": "https://x.com", "github": "https://github.com/login", "discord": "https://discord.com/login", "telegram": "https://web.telegram.org", "youtube": "https://www.youtube.com", "chatgpt": "https://chatgpt.com", "gemini": "https://gemini.google.com", "claude": "https://claude.ai", "agent": "https://platform.openai.com", "email": "https://mail.google.com", "passport": "https://passport.gitcoin.co", "primus": "https://app.primuslabs.xyz", "domain": "https://dash.cloudflare.com"};
+const CHAINS={"eth": "0x1", "base": "0x2105", "bnb": "0x38", "polygon": "0x89", "arbitrum": "0xa4b1", "ens": "0x1"};
+PROOFS.forEach(p=>{p.url=URLS[p.id]||null;p.chain=CHAINS[p.id]||null});
 const LEVELS=[[0,"Newcomer"],[100,"Verified Human"],[250,"Web3 Citizen"],[450,"Proof Master"],[650,"Identity Elite"],[850,"NOPA Legend"]];
 const BADGES=[["🌱","First Proof",1],["🛡️","5 Proofs",5],["⭐","Score 250",0,250],["🔥","Score 500",0,500],["👑","Score 850",0,850],["🏆","All Categories",0,0,1]];
 let S=JSON.parse(localStorage.getItem("nopa")||"{}");S.proofs=S.proofs||{};S.profile=S.profile||{};
@@ -69,20 +72,45 @@ document.addEventListener("click",e=>{if(!$("menu").contains(e.target))$("menu")
 $("catChips").innerHTML=CATS.map(c=>`<button class="chip${c===cat?" on":""}" onclick="setCat('${c}')">${c}</button>`).join("");
 function setCat(c){cat=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.textContent===c));renderProofs()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderProofs(){$("proofGrid").innerHTML=PROOFS.filter(p=>cat==="All"||p.cat===cat).map(p=>`
+const CATMETA={Exchange:["🔁","Exchange accounts"],Wallet:["👛","Wallet • multi-chain"],Social:["🌐","Social reputation"],AI:["🤖","AI accounts"],Other:["🛂","More proofs"]};
+function proofCard(p){return `
 <div class="card proof ${S.proofs[p.id]?"done":""}"><div class="ico">${p.ico}</div>
-<div class="meta"><h3>${p.name}</h3><small>${p.cat} • ${p.desc}${S.proofs[p.id]?" • ✅ "+esc(S.proofs[p.id]):""}</small></div>
-<div><div class="pts">+${p.pts}</div><button class="verify" onclick="openProof('${p.id}')">${S.proofs[p.id]?"Verified ✓":"Verify"}</button></div></div>`).join("")}
-function openProof(id){current=PROOFS.find(p=>p.id===id);$("mTitle").textContent=current.ico+" "+current.name;
-$("mSub").textContent="+"+current.pts+" points • "+current.desc+". Local proof stamp (v1).";
-$("mLabel").textContent=current.cat==="Wallet"?"Wallet address":"Your handle / ID";
-$("mInput").value=S.proofs[id]||(current.cat==="Wallet"&&S.wallet?S.wallet:"");$("modal").hidden=false}
+<div class="meta"><h3>${p.name}</h3><small>${p.desc}${S.proofs[p.id]?" • ✅ Connected":""}</small></div>
+<div><div class="pts">+${p.pts}</div><button class="verify" onclick="openProof('${p.id}')">${S.proofs[p.id]?"Connected ✓":"Connect"}</button></div></div>`}
+function renderProofs(){const cats=cat==="All"?CATS.slice(1):[cat];
+$("proofGrid").innerHTML=cats.map(c=>{const list=PROOFS.filter(p=>p.cat===c);
+const done=list.filter(p=>S.proofs[p.id]).length;
+return `<div class="catsec"><div class="cathead"><span>${CATMETA[c][0]} ${c}</span><small>${CATMETA[c][1]} • ${done}/${list.length} connected</small><span class="line"></span></div>
+<div class="grid">${list.map(proofCard).join("")}</div></div>`}).join("")}
+let pendingConnect=false;
+function openProof(id){current=PROOFS.find(p=>p.id===id);pendingConnect=false;
+$("mTitle").textContent=current.ico+" Connect "+current.name;
+$("mSub").textContent="+"+current.pts+" points • "+current.desc;
+$("mDisconnect").hidden=!S.proofs[current.id];
+if(S.proofs[current.id]){$("mSteps").innerHTML=`<div class="step"><div class="n">✓</div><p><b style="color:#fff">Connected</b><br>${esc(S.proofs[current.id])}</p></div>`;
+$("mNote").textContent="This proof is connected and its points are in your score. Disconnect removes it from this device.";}
+else if(current.cat==="Wallet"){$("mSteps").innerHTML=`<div class="step"><div class="n">1</div><p>Tap Connect and approve in your wallet app${current.id==="solana"?" (Phantom / Solflare)":""}. NOPA only reads your public address.</p><button class="btn" id="mWallet">Connect Wallet</button></div>`;
+$("mNote").textContent="Real wallet connection — no typing, no handle submit. Never share your seed phrase or private key.";
+$("mWallet").onclick=connectWalletProof;}
+else{$("mSteps").innerHTML=`<div class="step"><div class="n">1</div><p>Connect on the official ${esc(current.name)} site — log in there with your own account.</p><button class="btn" id="mOpen">Connect ↗</button></div>
+<div class="step"><div class="n">2</div><p>Come back here after logging in and confirm your connection.</p><button class="btn" id="mConfirm" disabled>I connected — Verify</button></div>`;
+$("mNote").textContent="Honest note: real OAuth/API verification is coming. In v1, after you log in on the official site, your connection is recorded locally on this device. NOPA never sees or asks for your password.";
+$("mOpen").onclick=()=>{window.open(current.url,"_blank","noopener");pendingConnect=true;$("mConfirm").disabled=false;toast("Log in there, then tap Verify 👇")};
+$("mConfirm").onclick=()=>{if(!pendingConnect)return;markConnected("Connected via official site • "+new Date().toLocaleDateString())};}
+$("modal").hidden=false}
+function markConnected(label){S.proofs[current.id]=label;save();$("modal").hidden=true;render();toast("✅ Connected +"+current.pts+" points — "+current.name)}
+async function connectWalletProof(){
+ if(current.id==="solana"){const sol=window.solana||window.phantom?.solana;
+  if(!sol){toast("No Solana wallet found — opening Phantom");window.open("https://phantom.com","_blank","noopener");return}
+  try{const r=await sol.connect();const a=r.publicKey.toString();markConnected("Solana: "+a.slice(0,6)+"…"+a.slice(-4))}catch(e){toast("Wallet connection cancelled")}return}
+ if(!window.ethereum){toast("No wallet app found — open this page in your wallet browser");return}
+ try{const a=await window.ethereum.request({method:"eth_requestAccounts"});S.wallet=a[0];
+  if(current.chain){try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:current.chain}]})}catch(e){/* user may reject switch; address still connected */}}
+  save();markConnected("Wallet: "+a[0].slice(0,6)+"…"+a[0].slice(-4))}catch(e){toast("Wallet connection cancelled")}}
 $("mClose").onclick=()=>$("modal").hidden=true;
-$("mVerify").onclick=()=>{const v=$("mInput").value.trim();if(v.length<3){toast("Enter your handle / ID first");return}
-S.proofs[current.id]=v;save();$("modal").hidden=true;render();toast("✅ +"+current.pts+" points — "+current.name)};
-$("connectBtn").onclick=async()=>{if(!window.ethereum){toast("No wallet found — paste address instead");return}
+$("mDisconnect").onclick=()=>{delete S.proofs[current.id];save();$("modal").hidden=true;render();toast("Disconnected — "+current.name)};
+$("connectBtn").onclick=async()=>{if(!window.ethereum){toast("No wallet app found — open this page in your wallet browser");return}
 try{const a=await window.ethereum.request({method:"eth_requestAccounts"});S.wallet=a[0];save();render();toast("Wallet connected ✅")}catch(e){toast("Wallet connection cancelled")}};
-$("pasteBtn").onclick=()=>{const v=$("pasteAddr").value.trim();if(!/^0x[0-9a-fA-F]{40}$/.test(v)){toast("Enter a valid 0x address");return}S.wallet=v;save();render();toast("Address saved ✅")};
 $("saveProfile").onclick=()=>{S.profile={name:$("nameIn").value.trim(),user:$("userIn").value.trim(),bio:$("bioIn").value.trim()};save();render();toast("Profile saved ✅")};
 $("resetBtn").onclick=()=>{if(confirm("Reset NOPA score and proofs on this device?")){S={proofs:{},profile:{}};save();render();toast("Reset done")}};
 $("shareBtn").onclick=async()=>{const txt=`🪪 My NOPA Identity Score: ${score()}/1000 (${level(score())[1]})\n🛡️ Proofs: ${Object.keys(S.proofs).length}\nWelcome to NOPA 👉 https://habib54y.github.io/nopa/`;
@@ -113,13 +141,13 @@ d.style.cssText=`max-width:86%;padding:12px 14px;border-radius:18px;line-height:
 d.textContent=txt;$("chatBox").appendChild(d);$("chatBox").scrollTop=1e9}
 function nopaAI(q){q=q.toLowerCase();const s=score();
 const has=(...w)=>w.some(x=>q.includes(x));
-if(has("score","point","increase","barab","level"))return `⭐ Your Identity Score is ${s}/1000 (${level(s)[1]}).\nVerify proofs in ⋮ → Proofs to increase it. Biggest proofs: Ethereum wallet +60, Binance/X/GitHub +50 each. Levels: Newcomer → Verified Human (100) → Web3 Citizen (250) → Proof Master (450) → Identity Elite (650) → NOPA Legend (850).`;
-if(has("proof","stamp","verify","ki ki"))return `🛡️ NOPA has ${PROOFS.length} proofs in 5 categories:\n• Exchange: Binance, Bybit, OKX, Coinbase, KuCoin\n• Wallet: Ethereum, Base, BNB Chain, Polygon, Arbitrum, Solana, ENS\n• Social: X, GitHub, Discord, Telegram, YouTube\n• AI: ChatGPT, Gemini, Claude, AI Agent\n• Other: Email, Gitcoin Passport, Primus Proof, Domain\nOpen ⋮ → Proofs, pick a category and tap Verify.`;
-if(has("wallet","connect","metamask","address"))return `👛 Go to ⋮ → Identity → Connect Wallet. NOPA only reads your public address — never your seed phrase or private key.\nNo wallet app? Paste a 0x address there (view only). Then verify wallet proofs in ⋮ → Proofs → Wallet.`;
+if(has("score","point","increase","barab","level"))return `⭐ Your Identity Score is ${s}/1000 (${level(s)[1]}).\nConnect proofs in ⋮ → Proofs to increase it. Biggest proofs: Ethereum wallet +60, Binance/X/GitHub +50 each. Levels: Newcomer → Verified Human (100) → Web3 Citizen (250) → Proof Master (450) → Identity Elite (650) → NOPA Legend (850).`;
+if(has("proof","stamp","verify","ki ki"))return `🛡️ NOPA has ${PROOFS.length} proofs in 5 categories:\n• Exchange: Binance, Bybit, OKX, Coinbase, KuCoin\n• Wallet: Ethereum, Base, BNB Chain, Polygon, Arbitrum, Solana, ENS\n• Social: X, GitHub, Discord, Telegram, YouTube\n• AI: ChatGPT, Gemini, Claude, AI Agent\n• Other: Email, Gitcoin Passport, Primus Proof, Domain\nOpen ⋮ → Proofs, pick a category and tap Connect — no handle typing, you log in on the official site.`;
+if(has("wallet","connect","metamask","address"))return `👛 Go to ⋮ → Identity → Connect Wallet. NOPA only reads your public address — never your seed phrase or private key.\nThen connect each chain proof in ⋮ → Proofs → Wallet — Connect switches your wallet to that network.`;
 if(has("chain","network","base","ethereum","solana","bnb","polygon","arbitrum"))return `⛓️ Supported chains: Ethereum (+60), Base (+50), BNB Chain (+40), Polygon (+40), Arbitrum (+40), Solana (+40), plus ENS name (+30). Each chain proof raises your multi-chain identity score.`;
-if(has("social","twitter","x ","github","discord","telegram","youtube"))return `🌐 Social proofs: X +50, GitHub +50, Discord +40, Telegram +40, YouTube +30. They connect your public reputation to your NOPA passport. Verify in ⋮ → Proofs → Social.`;
-if(has("ai","chatgpt","gemini","claude","agent"))return `🤖 AI proofs: ChatGPT/OpenAI +40, Gemini +30, Claude +30, AI Agent Activity +40. NOPA includes AI because future identity = human + the AI agents they control. Verify in ⋮ → Proofs → AI.`;
-if(has("exchange","binance","bybit","okx","coinbase","kucoin"))return `🔁 Exchange proofs: Binance +50, Bybit +40, OKX +40, Coinbase +40, KuCoin +30. They show you are a real market participant. Verify in ⋮ → Proofs → Exchange.`;
+if(has("social","twitter","x ","github","discord","telegram","youtube"))return `🌐 Social proofs: X +50, GitHub +50, Discord +40, Telegram +40, YouTube +30. They connect your public reputation to your NOPA passport. Connect in ⋮ → Proofs → Social (opens the official site to log in).`;
+if(has("ai","chatgpt","gemini","claude","agent"))return `🤖 AI proofs: ChatGPT/OpenAI +40, Gemini +30, Claude +30, AI Agent Activity +40. NOPA includes AI because future identity = human + the AI agents they control. Connect in ⋮ → Proofs → AI.`;
+if(has("exchange","binance","bybit","okx","coinbase","kucoin"))return `🔁 Exchange proofs: Binance +50, Bybit +40, OKX +40, Coinbase +40, KuCoin +30. They show you are a real market participant. Connect in ⋮ → Proofs → Exchange (opens the official site to log in).`;
 if(has("safe","seed","private","password","hack","scam"))return `🔒 Safety first: NOPA NEVER asks for seed phrase, private key or password. Wallet connect only reads your public address. Your score and proofs stay in this browser (localStorage) in v1 — nothing is uploaded.`;
 if(has("badge","legend","elite"))return `🏆 Badges: First Proof, 5 Proofs, Score 250, Score 500, Score 850, and All Categories. See them in ⋮ → Score. You have ${Object.keys(S.proofs).length} proofs so far.`;
 if(has("share","card","post"))return `📣 Go to ⋮ → Identity → Copy Score Card, then paste it on X or anywhere. It shares your score, level and proof count.`;

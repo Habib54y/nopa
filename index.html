@@ -37,13 +37,13 @@ main{max-width:1080px;margin:auto;padding:18px 16px 40px}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
 .banner{border-radius:28px;padding:38px 22px;text-align:center;background:radial-gradient(600px 260px at 50% -40px,#8b5cf666,transparent),linear-gradient(160deg,#171a3d,#0b0d24);border:1px solid var(--line);box-shadow:0 24px 50px #0008,inset 0 1px #fff2}
 .banner h1{font-size:clamp(40px,10vw,80px);line-height:.95;font-weight:900;text-transform:uppercase;background:linear-gradient(180deg,#fff,#c4b5fd 55%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #1e1b4b) drop-shadow(0 14px 22px #8b5cf655)}
-.banner p{color:var(--mut);margin:16px auto;max-width:640px;line-height:1.65}
+.banner p{color:#c9cff5;margin:18px auto;max-width:680px;line-height:1.75;font-size:clamp(17px,4.5vw,20px)}
 .btn{border:0;border-radius:14px;padding:13px 20px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--v),var(--c));box-shadow:0 10px 24px #8b5cf655;margin:4px}
 .btn.ghost{background:#ffffff10;border:1px solid var(--line);box-shadow:none}
-.article{max-width:820px;margin:28px auto 0;line-height:1.85;color:#dfe3ff;font-size:17px}
-.article h2{font-size:clamp(26px,6vw,38px);line-height:1.2;margin:34px 0 12px;background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.article h3{margin:24px 0 8px;color:#c4b5fd}
-.article p{margin:0 0 16px}.article ul{margin:0 0 16px 22px}.article li{margin:6px 0}
+.article{max-width:860px;margin:34px auto 0;line-height:1.95;color:#e6e9ff;font-size:clamp(18px,4.6vw,21px)}
+.article h2{font-size:clamp(34px,8vw,54px);line-height:1.08;margin:52px 0 18px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.article h3{margin:36px 0 10px;color:#c4b5fd;font-size:clamp(24px,6vw,32px);line-height:1.15}
+.article p{margin:0 0 22px}.article p:first-of-type{font-size:1.18em;line-height:1.8;color:#fff}.article ul{margin:0 0 16px 22px}.article li{margin:6px 0}
 .article b{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
 .card{background:linear-gradient(160deg,#151838,#0d0f26);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 34px #0007,inset 0 1px #fff1;transition:.2s}
@@ -60,6 +60,7 @@ h2.title{font-size:clamp(30px,7vw,48px);font-weight:900;margin:8px 0 6px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--txt);padding:9px 14px;border-radius:999px;font-weight:800}
 .chip.on{background:linear-gradient(135deg,var(--v),var(--c));border-color:transparent}
+.catsec{margin:26px 0 6px}.cathead{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900}.cathead small{color:var(--mut);font-size:13px;font-weight:700}.cathead .line{flex:1;height:1px;background:var(--line)}
 .proof{display:flex;gap:14px;align-items:center}.proof .meta{flex:1}.proof small{color:var(--mut)}
 .pts{font-weight:900;color:#67e8f9}
 .verify{border:0;border-radius:12px;padding:10px 14px;font-weight:900;background:linear-gradient(135deg,var(--v),var(--c));color:#fff}
@@ -78,6 +79,7 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 .sheet{width:min(520px,100%);background:#12142e;border:1px solid var(--line);border-radius:24px;padding:22px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;background:#14532d;color:#fff;padding:13px 18px;border-radius:999px;font-weight:900}
 .toast[hidden]{display:none}
+.step{display:flex;gap:12px;align-items:center;background:#0a0c20;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.step .n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--v),var(--c))}.step p{flex:1;color:var(--mut);font-size:14px;line-height:1.5}.step button{white-space:nowrap}.step button:disabled{opacity:.4;cursor:not-allowed}
 .note{font-size:13px;color:var(--mut);line-height:1.6;border:1px dashed var(--line);border-radius:16px;padding:14px;margin-top:16px}
 @media(max-width:560px){.brand small{display:none}.scorepill{font-size:13px}}
 </style></head><body>
@@ -99,9 +101,7 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <div class="grid">
 <div class="card"><h3>Wallet</h3><p id="walletState">No wallet connected yet.</p><br>
 <button class="btn" id="connectBtn">Connect Wallet</button>
-<label style="display:block;margin-top:16px">Or paste address (view only)</label>
-<input id="pasteAddr" placeholder="0x..." autocomplete="off">
-<button class="btn ghost" id="pasteBtn">Use Address</button></div>
+<p class="note">No typing, no handle submit — just tap Connect and approve in your wallet app. NOPA only reads your public address.</p></div>
 <div class="card"><h3>NOPA Passport</h3>
 <p>Name: <b id="pName">—</b></p><p>Wallet: <b id="pWallet">—</b></p>
 <p>Score: <b class="scoreVal">0</b>/1000</p><p>Level: <b class="levelVal">Newcomer</b></p>
@@ -109,9 +109,9 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <button class="btn" id="shareBtn">Copy Score Card</button></div>
 </div></section>
 <section class="page" id="page-proofs">
-<h2 class="title">🛡️ Proofs</h2><p class="sub">Verify proofs to raise your Identity Score. Pick a category:</p>
-<div class="chips" id="catChips"></div><div class="grid" id="proofGrid"></div>
-<div class="note">Wallet proofs use your connected address. Other categories save a local proof stamp on this device in v1 — real API verification comes next. Never enter a seed phrase or private key anywhere.</div>
+<h2 class="title">🛡️ Proofs</h2><p class="sub">Connect your accounts to raise your Identity Score. No handle typing — tap Connect, log in on the official site, then confirm here. Pick a category:</p>
+<div class="chips" id="catChips"></div><div id="proofGrid"></div>
+<div class="note">Wallet proofs connect for real through your wallet app. Exchange / Social / AI proofs open the official site to log in, then you confirm here — real OAuth/API verification is coming, so in v1 the connection is recorded locally on this device. NOPA never asks for your password, seed phrase or private key.</div>
 </section>
 <section class="page" id="page-score">
 <h2 class="title">⭐ Identity Score</h2><p class="sub">Your NOPA score, level and badges.</p>
@@ -173,10 +173,11 @@ footer .links a{border:1px solid var(--line);padding:11px 16px;border-radius:999
 <a href="https://github.com/Habib54y" target="_blank" rel="noopener">GitHub Habib54y</a></div>
 <small>© 2026 NOPA • Web3 Identity &amp; Proof • Demo v1, local scoring</small></footer>
 <div class="modal" id="modal" hidden><div class="sheet">
-<h3 id="mTitle">Verify proof</h3><p class="sub" id="mSub"></p>
-<label id="mLabel">Your handle / ID</label><input id="mInput" autocomplete="off">
-<button class="btn" id="mVerify" style="width:100%">Verify &amp; Claim Points</button>
-<button class="btn ghost" id="mClose" style="width:100%">Cancel</button></div></div>
+<h3 id="mTitle">Connect proof</h3><p class="sub" id="mSub"></p>
+<div id="mSteps"></div>
+<p class="note" id="mNote"></p>
+<button class="btn ghost" id="mDisconnect" style="width:100%" hidden>Disconnect</button>
+<button class="btn ghost" id="mClose" style="width:100%">Close</button></div></div>
 <div class="toast" id="toast" hidden></div>
 <script src="app.js"></script>
 </body></html>
